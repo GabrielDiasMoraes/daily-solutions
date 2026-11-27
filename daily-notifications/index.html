@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Notifications · Daily Solutions</title>
+<meta name="description" content="Plugin fácil de instalar e usar para notificações push locais em iOS e Android, com manutenção simples das notificações por asset bundles.">
+<meta property="og:title" content="Daily Notifications · Daily Solutions">
+<meta property="og:description" content="Plugin fácil de instalar e usar para notificações push locais em iOS e Android, com manutenção simples das notificações por asset bundles.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://gabrieldiasmoraes.github.io/daily-solutions/daily-notifications/">
+<link rel="alternate" hreflang="en" href="https://gabrieldiasmoraes.github.io/daily-solutions/en/daily-notifications/">
+<link rel="alternate" hreflang="x-default" href="https://gabrieldiasmoraes.github.io/daily-solutions/daily-notifications/">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><text x="16" y="21.5" text-anchor="middle" font-size="14" font-weight="800" font-family="system-ui, sans-serif" fill="var(--bg)">DS</text></svg><span>Daily Solutions</span></a>
+  <nav aria-label="Menu">
+    <a href="../">Início</a>
+    <a href="../chefLab/">ChefLab</a>
+    <a href="../privacy/">Privacidade</a>
+    <a class="lang" href="../en/daily-notifications/" hreflang="en" lang="en">Read in English</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <h1>Daily Notifications</h1>
+  <p class="lead">Plugin fácil de instalar e usar para notificações push locais em iOS e Android, com manutenção simples das notificações por asset bundles.</p>
+  <div class="cta"><a class="btn" href="https://assetstore.unity.com/publishers/52635">Ver todos na Unity Asset Store</a><a href="privacy/">Política de Privacidade</a></div>
+</div></section>
+<section class="block"><div class="wrap policy">
+  <h2>Requisitos</h2><ul><li>Unity 2018.3 ou superior</li><li>Android 4.4+ (API 19)</li><li>iOS 10.0+</li></ul>
+  <h2>Como usar</h2><h3>No código</h3><p>Primeiro, inicialize o plugin passando o objeto <code>DaysNotificationConfigurationItem</code>, que pode ser criado manualmente ou carregado por Addressables.</p><p>Manualmente:</p><pre><code>DaysNotificationManager.Initialize(new DaysNotificationConfigurationItem());</code></pre><p>Por Addressables:</p><pre><code>Addressables.UpdateCatalogs();
+Addressables.LoadAssetsAsync&lt;DaysNotificationConfigurationItem&gt;("PathForAsset/AssetName.asset",
+    delegate (DaysNotificationConfigurationItem item)
+    {
+        DaysNotificationManager.Initialize(item);
+    });</code></pre><p>Dá para postar a notificação pela chave dela ou criando os dados em tempo de execução.</p><p>Com a chave:</p><pre><code>DaysNotificationManager.PostNotification("KEY_VALUE");</code></pre><p>Criando e postando em tempo de execução:</p><pre><code>NotificationData data = new NotificationData
+{
+    NotificationTitle = "Notification Title",
+    NotificationDesc = "Notification Desc",
+    FireTime = 20, // seconds to trigger, or the hour when UseAbsoluteTime is true
+    UseAbsoluteTime = false, // true = absolute time, false = seconds to trigger
+    ExtraTime = 0, // minutes for the absolute time
+    SmallIcon = "small_icon_name", // without the .png or .jpeg
+    LargeIcon = "large_icon_name",
+    ChannelID = "Android Notification Channel"
+};
+DaysNotificationManager.PostNotification(data);</code></pre><p>Para mais informações, veja o sample do pacote.</p><h3>No editor</h3><p>Para notificações de <b>Android</b> (apenas), crie primeiro a configuração de canal:</p><ol><li>Abra o menu <code>Daily Solutions/Daily Notifications/Android Channel Configuration</code>.</li><li>Clique em <b>Add New</b> para criar uma configuração de canal.</li><li>Defina o <b>Channel ID</b>, usado para acessar o canal em tempo de execução. O jogador não o vê.</li><li>Defina o <b>Channel Name</b>, que o jogador vê.</li><li>Defina a <b>Channel Description</b>, que o jogador vê.</li><li>Defina o <b>Importance Level</b>, para o Android avisar o jogador com a importância certa (veja <a href="https://developer.android.com/guide/topics/ui/notifiers/notifications#importance">este link</a>).</li><li>Use os <b>Extra Values</b> para deixar a notificação mais única.</li></ol><p>Depois, crie a configuração da notificação:</p><ol><li>Abra o menu <code>Daily Solutions/Daily Notifications/Notification Editor</code>.</li><li>Clique em <b>Add New</b> para criar uma configuração de notificação.</li><li>Defina a <b>NotificationKey</b>, para acessar a configuração em tempo de execução.</li><li>Se quiser um identificador, ative <b>Has Identifier?</b> e defina o valor.</li><li>Defina o <b>Notification Title</b>, o título que aparece para o jogador.</li><li>Defina a <b>Notification Desc</b>, a descrição que aparece para o jogador.</li><li>Defina o <b>Notification Subtitle</b> (só iOS), o subtítulo.</li><li>Defina o <b>Fire Time</b>: quantos segundos depois do post a notificação dispara. Para um horário e minuto específicos, ative <b>Use Absolute Time</b>.</li><li><b>Small Icon</b> e <b>Large Icon</b> são os ícones mostrados na notificação.</li><li>Use o <b>Notification Style</b> (só Android) para alternar entre notificação normal e Big Text Style.</li><li>No Android, defina o <b>Channel ID</b> do canal em que a notificação será postada.</li></ol>
+  <p class="after"><a href="../">Voltar para todos os projetos</a></p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Daily Solutions · Gabriel Dias Moraes</span>
+  <a href="mailto:contact.dailysolutions@gmail.com">contact.dailysolutions@gmail.com</a>
+</div></footer>
+</body>
+</html>

@@ -74,6 +74,77 @@ L = {
    ("Crianças", "O app não é direcionado a crianças.", None),
    ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None),
   ],
+
+  "about_h": "Sobre mim",
+  "about_p": "Sou Gabriel Dias Moraes, desenvolvedor de jogos em Unity. Uso este site para mostrar como usar os meus editores e plugins para Unity e para apresentar os meus apps. Fique à vontade para me escrever.",
+  "req": "Requisitos", "howto": "Como usar", "code": "No código", "editor": "No editor",
+  "tool_priv": "Política de Privacidade", "back_home": "Voltar para todos os projetos",
+  "tools_pages": {
+   "notif": {"slug": "daily-notifications", "title": "Daily Notifications · Daily Solutions", "h": "Daily Notifications",
+     "lead": "Plugin fácil de instalar e usar para notificações push locais em iOS e Android, com manutenção simples das notificações por asset bundles.",
+     "req": ["Unity 2018.3 ou superior", "Android 4.4+ (API 19)", "iOS 10.0+"],
+     "code_intro": "Primeiro, inicialize o plugin passando o objeto <code>DaysNotificationConfigurationItem</code>, que pode ser criado manualmente ou carregado por Addressables.",
+     "code_manual": "Manualmente:", "code_addr": "Por Addressables:",
+     "code_post": "Dá para postar a notificação pela chave dela ou criando os dados em tempo de execução.",
+     "code_key": "Com a chave:", "code_rt": "Criando e postando em tempo de execução:",
+     "code_more": "Para mais informações, veja o sample do pacote.",
+     "ed_android": "Para notificações de <b>Android</b> (apenas), crie primeiro a configuração de canal:",
+     "ed_android_steps": [
+       "Abra o menu <code>Daily Solutions/Daily Notifications/Android Channel Configuration</code>.",
+       "Clique em <b>Add New</b> para criar uma configuração de canal.",
+       "Defina o <b>Channel ID</b>, usado para acessar o canal em tempo de execução. O jogador não o vê.",
+       "Defina o <b>Channel Name</b>, que o jogador vê.",
+       "Defina a <b>Channel Description</b>, que o jogador vê.",
+       "Defina o <b>Importance Level</b>, para o Android avisar o jogador com a importância certa (veja <a href=\"https://developer.android.com/guide/topics/ui/notifiers/notifications#importance\">este link</a>).",
+       "Use os <b>Extra Values</b> para deixar a notificação mais única."],
+     "ed_notif": "Depois, crie a configuração da notificação:",
+     "ed_notif_steps": [
+       "Abra o menu <code>Daily Solutions/Daily Notifications/Notification Editor</code>.",
+       "Clique em <b>Add New</b> para criar uma configuração de notificação.",
+       "Defina a <b>NotificationKey</b>, para acessar a configuração em tempo de execução.",
+       "Se quiser um identificador, ative <b>Has Identifier?</b> e defina o valor.",
+       "Defina o <b>Notification Title</b>, o título que aparece para o jogador.",
+       "Defina a <b>Notification Desc</b>, a descrição que aparece para o jogador.",
+       "Defina o <b>Notification Subtitle</b> (só iOS), o subtítulo.",
+       "Defina o <b>Fire Time</b>: quantos segundos depois do post a notificação dispara. Para um horário e minuto específicos, ative <b>Use Absolute Time</b>.",
+       "<b>Small Icon</b> e <b>Large Icon</b> são os ícones mostrados na notificação.",
+       "Use o <b>Notification Style</b> (só Android) para alternar entre notificação normal e Big Text Style.",
+       "No Android, defina o <b>Channel ID</b> do canal em que a notificação será postada."]},
+   "finder": {"slug": "daily-asset-finder", "title": "Daily Asset Finder · Daily Solutions", "h": "Daily Asset Finder",
+     "lead": "Ferramenta do Unity Editor que encontra referências de assets entre todos os outros assets e os GameObjects da cena, sem rodar o Find References em cada objeto.",
+     "req": ["Unity 2018.1 ou superior"],
+     "why": "É muito útil com <a href=\"https://unity.com/pt/how-to/architect-game-code-scriptable-objects\">Scriptable Object Architecture</a>: fica fácil achar as referências de cada Scriptable Object no projeto e na hierarquia da cena atual. Funciona com qualquer tipo de asset, não só Scriptable Objects.",
+     "steps": [
+       "Para as referências do projeto, primeiro faça o cache das referências de todos os assets. Pode demorar, então versione o arquivo <code>CacheReferece.asset</code> quando terminar. Use o menu <code>Tools/Daily Solutions/Daily Asset Finder/Cache References</code> e espere terminar. (No futuro será possível fazer cache de um arquivo ou de uma pasta recursivamente.)",
+       "Selecione o asset na janela Project: aparecem indicadores na própria janela Project e também na janela Hierarchy.",
+       "A <b>seta vermelha para a esquerda</b> indica que aquele item referencia o asset selecionado; a <b>seta vermelha para baixo</b> indica que o GameObject é pai de um GameObject que referencia o asset selecionado.",
+       "<b>Game Refs</b> abre a lista de GameObjects que referenciam o asset; <b>Proj. Refs</b> abre a lista de assets do projeto que referenciam o asset. Clique em cada botão para ver onde o item está."]},
+  },
+  "gpol": {
+   "title": "Privacidade · Daily Solutions", "h": "Política de Privacidade da Daily Solutions", "sub": "Conta e site · atualizada em 27/11/2026",
+   "apps_h": "Políticas por app e ferramenta", "apps_p": "Cada app e ferramenta tem a sua própria política, com os detalhes do que ele faz:",
+   "sections": [
+    ("", "A Daily Solutions é o nome sob o qual Gabriel Dias Moraes publica apps e ferramentas. Contato: {mail}", None),
+    ("Dados que coletamos", "Pela conta Daily Solutions e por este site, <b>não coletamos dados pessoais</b>. Não usamos cookies, anúncios, rastreamento nem ferramentas de análise. Se você escrever para o e-mail de contato, usamos o seu e-mail e a sua mensagem apenas para responder, e não os compartilhamos.", None),
+    ("Hospedagem do site", "O site é servido pelo GitHub Pages. O GitHub pode registrar dados técnicos de acesso, como o endereço IP, conforme a política de privacidade dele. Nós não temos acesso a esses registros.", None),
+    ("Lojas e terceiros", "Compras e downloads acontecem na Google Play ou na Unity Asset Store, que tratam os dados de pagamento e de conta sob as políticas próprias. Nós não recebemos dados de pagamento.", None),
+    ("Crianças", "Os nossos apps e o site não são direcionados a crianças.", None),
+    ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None)]},
+  "tpol": {
+   "notif": {"title": "Privacidade · Daily Notifications", "h": "Política de Privacidade", "sub": "Daily Notifications · atualizada em 27/11/2026",
+    "sections": [
+     ("", "O Daily Notifications é um plugin do Unity para notificações push locais, desenvolvido por Gabriel Dias Moraes (Daily Solutions). Contato: {mail}", None),
+     ("O que o plugin faz com dados", "O plugin <b>não coleta, não envia e não compartilha</b> dados pessoais, e não se conecta a servidores do desenvolvedor. As notificações são locais: são agendadas e exibidas pelo próprio aparelho.", None),
+     ("Para quem desenvolve jogos", "O plugin roda dentro do seu jogo. O título e o texto das notificações são os que você configurar, e eles ficam no aparelho do jogador. Se o seu jogo coletar dados por outros meios, a política de privacidade do seu jogo é de sua responsabilidade.", None),
+     ("Permissões", "No Android recente, o sistema pede ao jogador a permissão de notificações; o jogador pode negá-la ou mudá-la nos ajustes do aparelho.", None),
+     ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None)]},
+   "finder": {"title": "Privacidade · Daily Asset Finder", "h": "Política de Privacidade", "sub": "Daily Asset Finder · atualizada em 27/11/2026",
+    "sections": [
+     ("", "O Daily Asset Finder é uma ferramenta do Unity Editor, desenvolvida por Gabriel Dias Moraes (Daily Solutions). Contato: {mail}", None),
+     ("O que a ferramenta faz com dados", "A ferramenta <b>não coleta, não envia e não compartilha</b> dados pessoais, e não se conecta à internet. Ela só lê os assets do seu projeto, dentro do Unity Editor, e guarda o cache de referências no próprio projeto (arquivo <code>CacheReferece.asset</code>).", None),
+     ("Builds do jogo", "É uma ferramenta de editor: ela não faz parte do jogo que você publica.", None),
+     ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None)]},
+  },
   "nf_title": "Página não encontrada", "nf_p": "Esse endereço não existe.", "nf_back": "Voltar ao início",
   "footer": "Gabriel Dias Moraes",
  },
@@ -128,6 +199,77 @@ L = {
    ("Children", "The app is not directed to children.", None),
    ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None),
   ],
+
+  "about_h": "About me",
+  "about_p": "I'm Gabriel Dias Moraes, a Unity game developer. I use this site to show how to use my Unity editors and plugins and to present my apps. Feel free to email me to ask anything.",
+  "req": "Requirements", "howto": "How to use", "code": "In code", "editor": "In the editor",
+  "tool_priv": "Privacy Policy", "back_home": "Back to all projects",
+  "tools_pages": {
+   "notif": {"slug": "daily-notifications", "title": "Daily Notifications · Daily Solutions", "h": "Daily Notifications",
+     "lead": "An easy-to-install, easy-to-use plugin for local push notifications on iOS and Android, with easy notification maintenance through asset bundles.",
+     "req": ["Unity 2018.3 or above", "Android 4.4+ (API 19)", "iOS 10.0+"],
+     "code_intro": "First, initialize the plugin by passing the <code>DaysNotificationConfigurationItem</code> object, which can be created manually or loaded through Addressables.",
+     "code_manual": "Manually:", "code_addr": "Addressables:",
+     "code_post": "You can post the notification using its key, or by creating its data at runtime.",
+     "code_key": "With a key:", "code_rt": "Creating and posting it at runtime:",
+     "code_more": "For more information, check the sample in the package.",
+     "ed_android": "For <b>Android</b> notifications only, first create the channel configuration:",
+     "ed_android_steps": [
+       "Open the menu <code>Daily Solutions/Daily Notifications/Android Channel Configuration</code>.",
+       "Click <b>Add New</b> to create a channel configuration.",
+       "Set the <b>Channel ID</b>, used to access the channel at runtime. The user can't see it.",
+       "Set the <b>Channel Name</b>, which the user can see.",
+       "Set the <b>Channel Description</b>, which the user can see.",
+       "Set the <b>Importance Level</b>, so Android notifies your player with the right importance (see <a href=\"https://developer.android.com/guide/topics/ui/notifiers/notifications#importance\">this link</a>).",
+       "Use the <b>Extra Values</b> to make your notification unique."],
+     "ed_notif": "Then create the notification configuration:",
+     "ed_notif_steps": [
+       "Open the menu <code>Daily Solutions/Daily Notifications/Notification Editor</code>.",
+       "Click <b>Add New</b> to create a notification configuration.",
+       "Set the <b>NotificationKey</b>, to access the configuration at runtime.",
+       "If you want an identifier, enable <b>Has Identifier?</b> and set its value.",
+       "Set the <b>Notification Title</b>, which appears as the title for your user.",
+       "Set the <b>Notification Desc</b>, which appears as the description for your user.",
+       "Set the <b>Notification Subtitle</b> (iOS only), shown as a subtitle.",
+       "Set the <b>Fire Time</b>: how many seconds after the post the notification triggers. To trigger at a specific hour and minute, enable <b>Use Absolute Time</b>.",
+       "<b>Small Icon</b> and <b>Large Icon</b> are the icons shown in the notification.",
+       "Use the <b>Notification Style</b> (Android only) to switch between a normal notification and Big Text Style.",
+       "On Android, set the <b>Channel ID</b> of the channel the notification will be posted to."]},
+   "finder": {"slug": "daily-asset-finder", "title": "Daily Asset Finder · Daily Solutions", "h": "Daily Asset Finder",
+     "lead": "A Unity Editor tool that finds asset references between all other assets and the GameObjects in the scene, without running Find References on each object.",
+     "req": ["Unity 2018.1 or above"],
+     "why": "It is very useful with <a href=\"https://unity.com/how-to/architect-game-code-scriptable-objects\">Scriptable Object Architecture</a>, because it becomes easy to find the references to each Scriptable Object in the project and in the hierarchy of the current scene. It works with every type of asset, not only Scriptable Objects.",
+     "steps": [
+       "For project references, first cache the references of all assets. This may take a while, so version the <code>CacheReferece.asset</code> file when it is done. Use the menu <code>Tools/Daily Solutions/Daily Asset Finder/Cache References</code> and wait for it to finish. (In the future, you will be able to cache a single file or a folder recursively.)",
+       "Select your asset in the Project window: indicators appear in the Project window and also in the Hierarchy window.",
+       "The <b>red left arrow</b> indicates that the item references the selected asset; the <b>red down arrow</b> indicates that the GameObject is the parent of a GameObject that references the selected asset.",
+       "<b>Game Refs</b> opens a list of all GameObjects that reference the asset; <b>Proj. Refs</b> opens a list of all project assets that reference it. Click each button to see where the item is."]},
+  },
+  "gpol": {
+   "title": "Privacy · Daily Solutions", "h": "Daily Solutions Privacy Policy", "sub": "Account and website · updated on 2026-11-27",
+   "apps_h": "Policies by app and tool", "apps_p": "Each app and tool has its own policy, with the details of what it does:",
+   "sections": [
+    ("", "Daily Solutions is the name under which Gabriel Dias Moraes publishes apps and tools. Contact: {mail}", None),
+    ("Data we collect", "Through the Daily Solutions account and this website, we <b>do not collect personal data</b>. We use no cookies, advertising, tracking or analytics. If you write to the contact email, we use your email address and message only to reply, and we do not share them.", None),
+    ("Website hosting", "The site is served by GitHub Pages. GitHub may log technical access data, such as the IP address, under its own privacy policy. We have no access to those logs.", None),
+    ("Stores and third parties", "Purchases and downloads happen on Google Play or the Unity Asset Store, which handle payment and account data under their own policies. We do not receive payment data.", None),
+    ("Children", "Our apps and website are not directed to children.", None),
+    ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None)]},
+  "tpol": {
+   "notif": {"title": "Privacy · Daily Notifications", "h": "Privacy Policy", "sub": "Daily Notifications · updated on 2026-11-27",
+    "sections": [
+     ("", "Daily Notifications is a Unity plugin for local push notifications, developed by Gabriel Dias Moraes (Daily Solutions). Contact: {mail}", None),
+     ("What the plugin does with data", "The plugin <b>does not collect, send or share</b> personal data, and does not connect to any developer server. Notifications are local: they are scheduled and shown by the device itself.", None),
+     ("For game developers", "The plugin runs inside your game. The notification title and text are whatever you configure, and they stay on the player's device. If your game collects data by other means, your game's privacy policy is your responsibility.", None),
+     ("Permissions", "On recent Android versions, the system asks the player for notification permission; the player can deny it or change it in the device settings.", None),
+     ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None)]},
+   "finder": {"title": "Privacy · Daily Asset Finder", "h": "Privacy Policy", "sub": "Daily Asset Finder · updated on 2026-11-27",
+    "sections": [
+     ("", "Daily Asset Finder is a Unity Editor tool, developed by Gabriel Dias Moraes (Daily Solutions). Contact: {mail}", None),
+     ("What the tool does with data", "The tool <b>does not collect, send or share</b> personal data, and does not connect to the internet. It only reads your project's assets inside the Unity Editor and keeps the reference cache in your own project (the <code>CacheReferece.asset</code> file).", None),
+     ("Game builds", "It is an editor tool: it is not part of the game you publish.", None),
+     ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None)]},
+  },
   "nf_title": "Page not found", "nf_p": "That address does not exist.", "nf_back": "Back to home",
   "footer": "Gabriel Dias Moraes",
  },
@@ -139,7 +281,7 @@ FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect wid
 
 def page(lang, slug, title, body, nav, desc=None, nofollow=False):
     t = L[lang]; o = L[t["other"]]
-    depth = (1 if t["prefix"] else 0) + (1 if slug else 0)
+    depth = (1 if t["prefix"] else 0) + (slug.count("/") + 1 if slug else 0)
     root = "../" * depth
     def href(l, s): return root + L[l]["prefix"] + (s + "/" if s else "")
     pt_url = BASE + L["pt"]["prefix"] + (slug + "/" if slug else "")
@@ -186,7 +328,8 @@ def page(lang, slug, title, body, nav, desc=None, nofollow=False):
 def home(lang):
     t = L[lang]; r = "../" * (1 if t["prefix"] else 0)
     chef = r + t["prefix"] + "chefLab/"; priv = r + t["prefix"] + "privacy/"
-    chef = "chefLab/"; priv = "privacy/"   # relativo à própria página inicial
+    chef = "chefLab/"; priv = "chefLab/privacy/"   # relativo à própria página inicial
+    tp = t["tools_pages"]
     return f'''<section class="hero"><div class="wrap">
   <h1>{t["hero_h"]}</h1>
   <p class="lead">{t["hero_p"]}</p>
@@ -209,13 +352,17 @@ def home(lang):
   <h2>{t["tools"]}</h2>
   <div class="grid">
     <article class="card"><h3>Daily Notifications</h3><p>{t["notif"]}</p>
-      <div class="links"><a href="https://sites.google.com/view/daily-solutions/daily-notifications">{t["info"]}</a></div></article>
+      <div class="links"><a href="{tp["notif"]["slug"]}/">{t["info"]}</a><a href="{tp["notif"]["slug"]}/privacy/">{t["privacy"]}</a></div></article>
     <article class="card"><h3>Daily Asset Finder</h3><p>{t["finder"]}</p>
-      <div class="links"><a href="https://sites.google.com/view/daily-solutions/daily-asset-finder">{t["info"]}</a></div></article>
+      <div class="links"><a href="{tp["finder"]["slug"]}/">{t["info"]}</a><a href="{tp["finder"]["slug"]}/privacy/">{t["privacy"]}</a></div></article>
   </div>
   <p class="after"><a href="https://assetstore.unity.com/publishers/52635">{t["assetstore"]}</a></p>
 </div></section>
 <section class="block"><div class="wrap">
+  <h2>{t["about_h"]}</h2>
+  <p>{t["about_p"]}</p>
+</div></section>
+<section class="block alt"><div class="wrap">
   <h2>{t["contact"]}</h2>
   <p>{t["contact_p"]} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div></section>'''
@@ -244,18 +391,73 @@ def chef(lang):
   <div class="shots">{shots}</div>
 </div></section>
 <section class="block alt"><div class="wrap two">
-  <div><h2>{t["priv_h"]}</h2><p>{t["priv_p"]}</p><p><a href="../privacy/">{t["priv_link"]}</a></p></div>
+  <div><h2>{t["priv_h"]}</h2><p>{t["priv_p"]}</p><p><a href="privacy/">{t["priv_link"]}</a></p></div>
   <div class="watch" aria-hidden="true">{icon("lock")}</div>
 </div></section>'''
 
-def policy(lang):
-    t = L[lang]; out = [f'<section class="block policy"><div class="wrap"><h1>{t["pol_h"]}</h1><p class="lead">{t["pol_sub"]}</p>']
-    for h, p, items in t["pol"]:
-        if h: out.append(f"<h2>{h}</h2>")
+def policy(lang, h, sub, sections, extra=""):
+    out = [f'<section class="block policy"><div class="wrap"><h1>{h}</h1><p class="lead">{sub}</p>']
+    for hd, p, items in sections:
+        if hd: out.append(f"<h2>{hd}</h2>")
         if p: out.append(f'<p>{p.format(mail=f"<a href=\"mailto:{EMAIL}\">{EMAIL}</a>")}</p>')
         if items: out.append("<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>")
-    out.append("</div></section>")
+    out.append(extra + "</div></section>")
     return "\n".join(out)
+
+def chef_policy(lang):
+    t = L[lang]; return policy(lang, t["pol_h"], t["pol_sub"], t["pol"])
+
+def general_policy(lang):
+    t = L[lang]; g = t["gpol"]; tp = t["tools_pages"]
+    links = [("chefLab", "ChefLab")] + [(tp[k]["slug"], tp[k]["h"]) for k in ("notif", "finder")]
+    extra = f'<h2>{g["apps_h"]}</h2><p>{g["apps_p"]}</p><ul>' + "".join(f'<li><a href="../{sl}/privacy/">{n}</a></li>' for sl, n in links) + "</ul>"
+    return policy(lang, g["h"], g["sub"], g["sections"], extra)
+
+def tool_policy(lang, k):
+    p = L[lang]["tpol"][k]; return policy(lang, p["h"], p["sub"], p["sections"])
+
+CODE_INIT = "DaysNotificationManager.Initialize(new DaysNotificationConfigurationItem());"
+CODE_ADDR = """Addressables.UpdateCatalogs();
+Addressables.LoadAssetsAsync<DaysNotificationConfigurationItem>("PathForAsset/AssetName.asset",
+    delegate (DaysNotificationConfigurationItem item)
+    {
+        DaysNotificationManager.Initialize(item);
+    });"""
+CODE_KEY = 'DaysNotificationManager.PostNotification("KEY_VALUE");'
+CODE_RT = """NotificationData data = new NotificationData
+{
+    NotificationTitle = "Notification Title",
+    NotificationDesc = "Notification Desc",
+    FireTime = 20, // seconds to trigger, or the hour when UseAbsoluteTime is true
+    UseAbsoluteTime = false, // true = absolute time, false = seconds to trigger
+    ExtraTime = 0, // minutes for the absolute time
+    SmallIcon = "small_icon_name", // without the .png or .jpeg
+    LargeIcon = "large_icon_name",
+    ChannelID = "Android Notification Channel"
+};
+DaysNotificationManager.PostNotification(data);"""
+def code(c): return "<pre><code>" + c.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") + "</code></pre>"
+def ol(items): return "<ol>" + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
+
+def tool(lang, k):
+    t = L[lang]; d = t["tools_pages"][k]
+    reqs = "<ul>" + "".join(f"<li>{r}</li>" for r in d["req"]) + "</ul>"
+    if k == "notif":
+        how = (f'<h3>{t["code"]}</h3><p>{d["code_intro"]}</p><p>{d["code_manual"]}</p>{code(CODE_INIT)}<p>{d["code_addr"]}</p>{code(CODE_ADDR)}'
+               f'<p>{d["code_post"]}</p><p>{d["code_key"]}</p>{code(CODE_KEY)}<p>{d["code_rt"]}</p>{code(CODE_RT)}<p>{d["code_more"]}</p>'
+               f'<h3>{t["editor"]}</h3><p>{d["ed_android"]}</p>{ol(d["ed_android_steps"])}<p>{d["ed_notif"]}</p>{ol(d["ed_notif_steps"])}')
+    else:
+        how = f'<p>{d["why"]}</p>{ol(d["steps"])}'
+    return f'''<section class="hero"><div class="wrap">
+  <h1>{d["h"]}</h1>
+  <p class="lead">{d["lead"]}</p>
+  <div class="cta"><a class="btn" href="https://assetstore.unity.com/publishers/52635">{t["assetstore"]}</a><a href="privacy/">{t["tool_priv"]}</a></div>
+</div></section>
+<section class="block"><div class="wrap policy">
+  <h2>{t["req"]}</h2>{reqs}
+  <h2>{t["howto"]}</h2>{how}
+  <p class="after"><a href="../">{t["back_home"]}</a></p>
+</div></section>'''
 
 def notfound(lang):
     t = L[lang]
@@ -266,14 +468,20 @@ def write(path, text):
     open(path, "w", encoding="utf-8").write(text)
 
 if __name__ == "__main__":
-    for d in ("chefLab", "privacy", "en"): shutil.rmtree(d, ignore_errors=True)
+    for d in ("chefLab", "privacy", "daily-notifications", "daily-asset-finder", "en"): shutil.rmtree(d, ignore_errors=True)
     urls = []
     for lang in ("pt", "en"):
         t = L[lang]; pre = t["prefix"]
         write(f"{pre}index.html", page(lang, "", t["home_title"], home(lang), "home"))
         write(f"{pre}chefLab/index.html", page(lang, "chefLab", t["chef_title"], chef(lang), "chef", desc=t["chef_lead"]))
-        write(f"{pre}privacy/index.html", page(lang, "privacy", t["pol_title"], policy(lang), "priv"))
-        urls += [BASE + pre, BASE + pre + "chefLab/", BASE + pre + "privacy/"]
+        write(f"{pre}privacy/index.html", page(lang, "privacy", t["gpol"]["title"], general_policy(lang), "priv"))
+        write(f"{pre}chefLab/privacy/index.html", page(lang, "chefLab/privacy", t["pol_title"], chef_policy(lang), "chef"))
+        urls += [BASE + pre, BASE + pre + "chefLab/", BASE + pre + "chefLab/privacy/", BASE + pre + "privacy/"]
+        for k, d in t["tools_pages"].items():
+            sl = d["slug"]
+            write(f"{pre}{sl}/index.html", page(lang, sl, d["title"], tool(lang, k), "", desc=d["lead"]))
+            write(f"{pre}{sl}/privacy/index.html", page(lang, sl + "/privacy", t["tpol"][k]["title"], tool_policy(lang, k), ""))
+            urls += [BASE + pre + sl + "/", BASE + pre + sl + "/privacy/"]
     write("404.html", page("pt", "", "404 · Daily Solutions", notfound("pt"), "").replace('href="favicon.svg"', 'href="' + BASE + 'favicon.svg"').replace('href="styles.css"', 'href="' + BASE + 'styles.css"'))
     write("favicon.svg", FAVICON)
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
