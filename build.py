@@ -275,7 +275,7 @@ L = {
  },
 }
 
-CHEF_ICON = '<svg class="app-ico" viewBox="0 0 64 64" role="img" aria-label="ChefLab"><rect width="64" height="64" rx="14" fill="#C84B28"/><path d="M20 30a8 8 0 0 1 2-15 10 10 0 0 1 20 0 8 8 0 0 1 2 15v14a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" fill="#fff"/><path d="M26 34v10m6-10v10m6-10v10" stroke="#C84B28" stroke-width="3" stroke-linecap="round"/></svg>'
+CHEF_ICON = '<svg class="app-ico" viewBox="0 0 64 64" role="img" aria-label="ChefLab"><rect width="64" height="64" rx="14" fill="#F9B233"/><path d="M20 30a8 8 0 0 1 2-15 10 10 0 0 1 20 0 8 8 0 0 1 2 15v14a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" fill="#35342F"/><path d="M26 34v10m6-10v10m6-10v10" stroke="#F9B233" stroke-width="3" stroke-linecap="round"/></svg>'
 
 FAV = {"daily-notifications": "dn/favicon.png", "daily-asset-finder": "daf/favicon.png", "chefLab": "chef-favicon.svg"}
 
@@ -299,7 +299,7 @@ def page(lang, slug, title, body, nav, desc=None, nofollow=False):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc or t["meta_desc"]}">
 <meta property="og:type" content="website">
-<link rel="icon" href="{root}assets/{fav}" type="{fav_type}">
+<link rel="icon" href="{root}assets/{fav}?v=3" type="{fav_type}">
 <link rel="alternate" hreflang="pt-BR" href="{pt_url}">
 <link rel="alternate" hreflang="en" href="{en_url}">
 <link rel="alternate" hreflang="x-default" href="{pt_url}">

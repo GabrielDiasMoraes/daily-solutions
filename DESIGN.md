@@ -1,38 +1,40 @@
 ---
 name: Daily Solutions
-description: Vitrine discreta e direta de apps e ferramentas de um dev solo, em papel quente com um único acento terracota.
+description: Vitrine discreta e direta de apps e ferramentas de um dev solo, com as cores do sol da marca sobre papel creme.
 colors:
-  terracotta: "#C84B28"
-  terracotta-night: "#E8734A"
-  paper: "#FAF8F5"
-  paper-night: "#14161C"
+  sun: "#F9B233"
+  sun-ink: "#2B2200"
+  amber-link: "#8A5400"
+  amber-link-night: "#FFC85A"
+  paper: "#FFFCF3"
+  paper-night: "#1A1916"
   card: "#FFFFFF"
-  card-night: "#1C1F27"
-  band: "#F3EFE9"
-  band-night: "#181B22"
-  ink: "#1F2430"
-  ink-night: "#ECEEF3"
-  muted: "#5C6475"
-  muted-night: "#A3AABB"
-  line: "#E3DFD8"
-  line-night: "#2E3340"
-  blush: "#F6E4DD"
-  blush-night: "#35241E"
+  card-night: "#23211C"
+  band: "#FFF4D1"
+  band-night: "#1F1D18"
+  ink: "#35342F"
+  ink-night: "#F3EFE2"
+  muted: "#6B675C"
+  muted-night: "#B3AD9C"
+  line: "#EBE0BE"
+  line-night: "#3A372E"
+  glow: "#FFEDB0"
+  glow-night: "#3A2F12"
 typography:
   display:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Times New Roman, Liberation Serif, Tinos, Times, serif"
     fontSize: "clamp(34px, 6.5vw, 56px)"
     fontWeight: 700
     lineHeight: 1.05
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Times New Roman, Liberation Serif, Tinos, Times, serif"
     fontSize: "27px"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.015em"
   title:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Times New Roman, Liberation Serif, Tinos, Times, serif"
     fontSize: "18px"
     fontWeight: 700
   body:
@@ -57,8 +59,8 @@ spacing:
   xl: "44px"
 components:
   button-primary:
-    backgroundColor: "{colors.terracotta}"
-    textColor: "#FFFFFF"
+    backgroundColor: "{colors.sun}"
+    textColor: "{colors.sun-ink}"
     rounded: "{rounded.md}"
     padding: "11px 20px"
   button-off:
@@ -72,8 +74,8 @@ components:
     rounded: "{rounded.lg}"
     padding: "20px"
   tag:
-    backgroundColor: "{colors.blush}"
-    textColor: "{colors.terracotta}"
+    backgroundColor: "{colors.glow}"
+    textColor: "{colors.amber-link}"
     rounded: "{rounded.pill}"
     padding: "2px 10px"
 ---
@@ -84,43 +86,44 @@ components:
 
 **Creative North Star: "A Vitrine Discreta"**
 
-Um balcão neutro onde os projetos falam por si. O site é papel quente, texto primeiro e um único acento terracota; nada compete com o que está exposto. O tom é direto e técnico: cada página responde a uma tarefa (baixar, aprender a usar, conferir a privacidade), sem enfeite nem promessa vazia.
+Um balcão neutro onde os projetos falam por si. O site é papel creme, texto primeiro e o amarelo-laranja do sol da marca como único acento; nada compete com o que está exposto. O tom é direto e técnico: cada página responde a uma tarefa (baixar, aprender a usar, conferir a privacidade), sem enfeite nem promessa vazia.
 
-A maciez vem dos detalhes, não da decoração: cantos de 10 a 14px, bordas finas e sombra suave. A fonte é a do sistema, o que mantém o site rápido e com cara de ferramenta, não de campanha. Há tema claro e escuro automáticos.
+A maciez vem dos detalhes, não da decoração: cantos de 10 a 14px, bordas finas e sombra suave. Os títulos e o nome da marca usam a mesma fonte serifada do logotipo "Daily Solutions"; o corpo fica na fonte do sistema, para leitura rápida e leve. Há tema claro e escuro automáticos.
 
 **Key Characteristics:**
-- Papel quente e neutros azulados; um só acento, terracota.
-- Fonte do sistema, títulos pesados com tracking negativo.
+- Papel creme, cinza-carvão do "D" do logo e um só acento, o sol (#F9B233).
+- Títulos e marca em serifa (a do logo); corpo na fonte do sistema.
 - Cartões brancos com borda fina e sombra difusa; faixas alternadas em tom de papel mais escuro.
 - Coluna única de até 920px (políticas em 760px).
 - Claro e escuro via `prefers-color-scheme`.
 
 ## Colors
 
-Paleta restrita: neutros quentes no claro, azul-ardósia no escuro, e terracota como única voz.
+Paleta tirada do logo: o sol amarelo-laranja, o carvão do "D" e papel creme. No escuro, carvão quente com o mesmo sol.
 
 ### Primary
-- **Terracota** (#C84B28; #E8734A no escuro): links, botão principal, sublinhado da navegação ativa, ícones de recursos, tags. Texto sobre ele é branco (#1A0C06 no escuro).
+- **Sol** (#F9B233): preenchimentos de ação (botão principal) e acento do logo. Texto sobre ele é carvão (#2B2200), nunca branco.
+- **Âmbar de texto** (#8A5400; #FFC85A no escuro): links, tags, ícones de recurso e sublinhado da navegação ativa. É o sol escurecido para passar de 4,5:1 sobre o papel.
 
 ### Neutral
-- **Papel** (#FAF8F5; #14161C no escuro): fundo da página.
-- **Cartão** (#FFFFFF; #1C1F27): superfície dos cartões e do cabeçalho.
-- **Faixa** (#F3EFE9; #181B22): seções alternadas, blocos de código.
-- **Tinta** (#1F2430; #ECEEF3): texto principal.
-- **Cinza-tinta** (#5C6475; #A3AABB): texto de apoio e navegação inativa.
-- **Fio** (#E3DFD8; #2E3340): bordas e divisores.
-- **Rubor** (#F6E4DD; #35241E): fundo de tags e brilho do herói.
+- **Papel** (#FFFCF3; #1A1916 no escuro): fundo da página.
+- **Cartão** (#FFFFFF; #23211C): superfície dos cartões e do cabeçalho.
+- **Faixa** (#FFF4D1; #1F1D18): seções alternadas e blocos de código.
+- **Carvão** (#35342F; #F3EFE2): texto principal, na cor do "D" do logo.
+- **Cinza-carvão** (#6B675C; #B3AD9C): texto de apoio e navegação inativa.
+- **Fio** (#EBE0BE; #3A372E): bordas e divisores.
+- **Brilho** (#FFEDB0; #3A2F12): fundo de tags e halo do herói.
 
 ### Named Rules
-**The One Voice Rule.** Terracota é o único acento. Aparece em links, ação principal, estado ativo e ícones; nunca em fundos grandes nem em mais de uma cor ao lado de outra.
+**The One Sun Rule.** O sol é o único acento. Amarelo-laranja só em preenchimentos pequenos (botão, tag); como texto, ícone ou linha, use o âmbar escurecido. Nunca amarelo claro sobre papel claro.
 
 ## Typography
 
-**Display Font:** fonte do sistema (system-ui, -apple-system, Segoe UI, Roboto, sans-serif)
-**Body Font:** a mesma
+**Display Font:** serifa tipo Times, a do logo ("Times New Roman", "Liberation Serif", Tinos, Times, serif)
+**Body Font:** fonte do sistema (system-ui, -apple-system, Segoe UI, Roboto, sans-serif)
 **Label/Mono Font:** monoespaçada padrão do navegador, só em `code` e `pre`
 
-**Character:** uma única família em pesos 400 e 700; a hierarquia vem do tamanho e do tracking, não de pares de fontes.
+**Character:** a serifa dos títulos ecoa o logotipo; o corpo sem serifa mantém a leitura limpa. Dois papéis fixos, sem terceira família.
 
 ### Hierarchy
 - **Display** (700, clamp(34px, 6.5vw, 56px), 1.05, -0.03em): título do herói, máx. 22ch.
@@ -130,7 +133,7 @@ Paleta restrita: neutros quentes no claro, azul-ardósia no escuro, e terracota 
 - **Label** (400, 13 a 15px): tags, links de cartão, rodapé.
 
 ### Named Rules
-**The Single Family Rule.** Uma família do sistema; ênfase por peso e tamanho. Não importar fontes web.
+**The Logo Serif Rule.** Títulos e a marca usam a serifa do logotipo; o resto fica no sistema. Não importar fontes web.
 
 ## Layout
 
@@ -154,9 +157,9 @@ Cantos macios e graduados: 6px (foco), 10px (botões e código), 14px (cartões 
 
 ### Buttons
 - **Shape:** cantos de 10px, padding 11px 20px, peso 600.
-- **Primary:** fundo terracota, texto branco.
+- **Primary:** fundo sol (#F9B233), texto carvão (#2B2200).
 - **Off ("Em breve"):** transparente, borda tracejada, texto cinza-tinta; indica ação ainda indisponível.
-- **Focus:** contorno de 3px em terracota com 3px de afastamento.
+- **Focus:** contorno de 3px em âmbar com 3px de afastamento.
 
 ### Cards / Containers
 - **Corner Style:** 14px.
@@ -165,25 +168,26 @@ Cantos macios e graduados: 6px (foco), 10px (botões e código), 14px (cartões 
 - **Internal Padding:** 20px, espaçamento interno de 8px; cartão de app em linha com ícone de 64px.
 
 ### Chips
-- **Style:** pílula em rubor com texto terracota, 13px.
+- **Style:** pílula em brilho (#FFEDB0) com texto âmbar, 13px.
 
 ### Navigation
-- Links em cinza-tinta sem sublinhado; hover em tinta; página atual com sublinhado de 2px em terracota. O seletor de idioma é uma pílula com borda. Quebra de linha no celular.
+- Links em cinza-tinta sem sublinhado; hover em tinta; página atual com sublinhado de 2px em âmbar. O seletor de idioma é uma pílula com borda. Quebra de linha no celular.
 
 ### Recursos
-- Ícone de traço de 26px em terracota ao lado de título de 18px e descrição em cinza-tinta; em grade de duas colunas.
+- Ícone de traço de 26px em âmbar ao lado de título de 18px e descrição em cinza-tinta; em grade de duas colunas.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** manter terracota como único acento e usá-lo com parcimônia.
+- **Do** manter o sol como único acento e usá-lo com parcimônia.
 - **Do** usar cantos de 10 a 14px, bordas de 1px e a sombra difusa de cartão.
 - **Do** ligar toda cor a uma variável e dar o par escuro de cada uma.
-- **Do** manter o foco visível: contorno de 3px em terracota.
+- **Do** manter o foco visível: contorno de 3px em âmbar.
 - **Do** sinalizar conteúdo ausente com marcador tracejado em vez de inventá-lo.
 
 ### Don't:
 - **Don't** adicionar fontes web, gradientes decorativos nem uma segunda cor de acento.
+- **Don't** usar amarelo do sol como cor de texto ou de linha sobre papel claro.
 - **Don't** usar sombra no tema escuro; use tom e borda.
 - **Don't** fabricar capturas, números ou depoimentos.
 - **Don't** passar de 920px de largura de conteúdo nem de 68ch em texto corrido.

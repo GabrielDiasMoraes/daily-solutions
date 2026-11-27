@@ -4,9 +4,9 @@
   "title": "Design System: Daily Solutions",
   "extensions": {
     "colorMeta": {
-      "terracotta": { "role": "primary", "displayName": "Terracota", "canonical": "#C84B28", "tonalRamp": ["#3A1409", "#5E2112", "#85301B", "#A93E23", "#C84B28", "#DC7A5C", "#EBAD9A", "#F6E4DD"] },
-      "paper": { "role": "neutral", "displayName": "Papel", "canonical": "#FAF8F5", "tonalRamp": ["#1F2430", "#3E4350", "#6A6E78", "#9A9CA2", "#C9C6C1", "#E3DFD8", "#F3EFE9", "#FAF8F5"] },
-      "ink": { "role": "neutral", "displayName": "Tinta", "canonical": "#1F2430", "tonalRamp": ["#0C0E12", "#1F2430", "#3A4150", "#5C6475", "#868D9C", "#A3AABB", "#CDD1DB", "#ECEEF3"] }
+      "sun": { "role": "primary", "displayName": "Sol", "canonical": "#F9B233", "tonalRamp": ["#3A1409", "#5E2112", "#85301B", "#A93E23", "#F9B233", "#DC7A5C", "#EBAD9A", "#FFEDB0"] },
+      "paper": { "role": "neutral", "displayName": "Papel", "canonical": "#FFFCF3", "tonalRamp": ["#35342F", "#3E4350", "#6A6E78", "#9A9CA2", "#C9C6C1", "#EBE0BE", "#FFF4D1", "#FFFCF3"] },
+      "ink": { "role": "neutral", "displayName": "Tinta", "canonical": "#35342F", "tonalRamp": ["#0C0E12", "#35342F", "#3A4150", "#6B675C", "#868D9C", "#A3AABB", "#CDD1DB", "#ECEEF3"] }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Título do herói." },
@@ -30,7 +30,7 @@
       "refersTo": "button-primary",
       "description": "Ação principal, como baixar na loja.",
       "html": "<a class=\"ds-btn\" href=\"#\">Disponível na Google Play</a>",
-      "css": ".ds-btn{display:inline-block;background:#C84B28;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-family:system-ui,sans-serif}.ds-btn:focus-visible{outline:3px solid #C84B28;outline-offset:3px}"
+      "css": ".ds-btn{display:inline-block;background:#F9B233;color:#2B2200;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-family:system-ui,sans-serif}.ds-btn:focus-visible{outline:3px solid #8A5400;outline-offset:3px}"
     },
     {
       "name": "Disabled Button",
@@ -38,7 +38,7 @@
       "refersTo": "button-off",
       "description": "Ação ainda indisponível (Em breve).",
       "html": "<span class=\"ds-btn-off\">Em breve na Google Play</span>",
-      "css": ".ds-btn-off{display:inline-block;background:transparent;color:#5C6475;border:1.5px dashed #E3DFD8;padding:11px 20px;border-radius:10px;font-weight:500;font-family:system-ui,sans-serif}"
+      "css": ".ds-btn-off{display:inline-block;background:transparent;color:#6B675C;border:1.5px dashed #EBE0BE;padding:11px 20px;border-radius:10px;font-weight:500;font-family:system-ui,sans-serif}"
     },
     {
       "name": "Card",
@@ -46,37 +46,37 @@
       "refersTo": "card",
       "description": "Cartão de projeto com tag e links.",
       "html": "<div class=\"ds-card\"><span class=\"ds-tag\">Android</span><h3>ChefLab</h3><p>Caderno de receitas com timers.</p></div>",
-      "css": ".ds-card{background:#fff;border:1px solid #E3DFD8;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(31,36,48,.06),0 6px 20px rgba(31,36,48,.05);font-family:system-ui,sans-serif;color:#1F2430}.ds-card h3{margin:0;font-size:18px}.ds-card p{margin:0;color:#5C6475;font-size:16px}.ds-tag{align-self:flex-start;font-size:13px;padding:2px 10px;border-radius:99px;background:#F6E4DD;color:#C84B28}"
+      "css": ".ds-card{background:#fff;border:1px solid #EBE0BE;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(31,36,48,.06),0 6px 20px rgba(31,36,48,.05);font-family:system-ui,sans-serif;color:#35342F}.ds-card h3{margin:0;font-size:18px}.ds-card p{margin:0;color:#6B675C;font-size:16px}.ds-tag{align-self:flex-start;font-size:13px;padding:2px 10px;border-radius:99px;background:#FFEDB0;color:#8A5400}"
     },
     {
       "name": "Navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Links com sublinhado terracota na página atual.",
+      "description": "Links com sublinhado sol na página atual.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Início</a><a href=\"#\">ChefLab</a><a href=\"#\" class=\"ds-lang\">English</a></nav>",
-      "css": ".ds-nav{display:flex;gap:18px;font-family:system-ui,sans-serif}.ds-nav a{color:#5C6475;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}.ds-nav a:hover{color:#1F2430}.ds-nav a[aria-current]{color:#1F2430;border-bottom-color:#C84B28}.ds-nav a.ds-lang{font-size:14px;border:1px solid #E3DFD8;border-radius:99px;padding:3px 12px}"
+      "css": ".ds-nav{display:flex;gap:18px;font-family:system-ui,sans-serif}.ds-nav a{color:#6B675C;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}.ds-nav a:hover{color:#35342F}.ds-nav a[aria-current]{color:#35342F;border-bottom-color:#8A5400}.ds-nav a.ds-lang{font-size:14px;border:1px solid #EBE0BE;border-radius:99px;padding:3px 12px}"
     }
   ],
   "narrative": {
     "northStar": "A Vitrine Discreta",
-    "overview": "Um balcão neutro onde os projetos falam por si. O site é papel quente, texto primeiro e um único acento terracota; nada compete com o que está exposto. O tom é direto e técnico.",
+    "overview": "Um balcão neutro onde os projetos falam por si. O site é papel quente, texto primeiro e um único acento sol; nada compete com o que está exposto. O tom é direto e técnico.",
     "keyCharacteristics": [
-      "Papel quente e neutros azulados; um só acento, terracota.",
-      "Fonte do sistema, títulos pesados com tracking negativo.",
+      "Papel creme, carvão do D do logo e um só acento, o sol.",
+      "Títulos e marca em serifa (a do logo); corpo na fonte do sistema.",
       "Cartões brancos com borda fina e sombra difusa.",
       "Coluna única de até 920px (políticas em 760px).",
       "Claro e escuro via prefers-color-scheme."
     ],
     "rules": [
-      { "name": "The One Voice Rule", "body": "Terracota é o único acento. Aparece em links, ação principal, estado ativo e ícones; nunca em fundos grandes.", "section": "colors" },
-      { "name": "The Single Family Rule", "body": "Uma família do sistema; ênfase por peso e tamanho. Não importar fontes web.", "section": "typography" },
+      { "name": "The One Sun Rule", "body": "Sol é o único acento. Aparece em links, ação principal, estado ativo e ícones; nunca em fundos grandes.", "section": "colors" },
+      { "name": "The Logo Serif Rule", "body": "Títulos e a marca usam a serifa do logotipo; o resto fica no sistema. Não importar fontes web.", "section": "typography" },
       { "name": "The Quiet Lift Rule", "body": "A sombra é ambiente, nunca estrutural nem resposta a hover.", "section": "elevation" }
     ],
     "dos": [
-      "Do manter terracota como único acento e usá-lo com parcimônia.",
+      "Do manter sol como único acento e usá-lo com parcimônia.",
       "Do usar cantos de 10 a 14px, bordas de 1px e a sombra difusa de cartão.",
       "Do ligar toda cor a uma variável e dar o par escuro de cada uma.",
-      "Do manter o foco visível: contorno de 3px em terracota.",
+      "Do manter o foco visível: contorno de 3px em sol.",
       "Do sinalizar conteúdo ausente com marcador tracejado em vez de inventá-lo."
     ],
     "donts": [
