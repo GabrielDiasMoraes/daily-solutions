@@ -122,7 +122,7 @@ L = {
   },
   "gpol": {
    "title": "Privacidade · Daily Solutions", "h": "Política de Privacidade da Daily Solutions", "sub": "Conta e site · atualizada em 27/11/2026",
-   "apps_h": "Políticas por app e ferramenta", "apps_p": "Cada app e ferramenta tem a sua própria política, com os detalhes do que ele faz:",
+   "apps_h": "Políticas por app e ferramenta", "apps_p": "Cada app e ferramenta tem a sua própria política, na página do projeto.", "apps_link": "Ver os projetos",
    "sections": [
     ("", "A Daily Solutions é o nome sob o qual Gabriel Dias Moraes publica apps e ferramentas. Contato: {mail}", None),
     ("Dados que coletamos", "Pela conta Daily Solutions e por este site, <b>não coletamos dados pessoais</b>. Não usamos cookies, anúncios, rastreamento nem ferramentas de análise. Se você escrever para o e-mail de contato, usamos o seu e-mail e a sua mensagem apenas para responder, e não os compartilhamos.", None),
@@ -247,7 +247,7 @@ L = {
   },
   "gpol": {
    "title": "Privacy · Daily Solutions", "h": "Daily Solutions Privacy Policy", "sub": "Account and website · updated on 2026-11-27",
-   "apps_h": "Policies by app and tool", "apps_p": "Each app and tool has its own policy, with the details of what it does:",
+   "apps_h": "Policies by app and tool", "apps_p": "Each app and tool has its own policy, on the project page.", "apps_link": "See the projects",
    "sections": [
     ("", "Daily Solutions is the name under which Gabriel Dias Moraes publishes apps and tools. Contact: {mail}", None),
     ("Data we collect", "Through the Daily Solutions account and this website, we <b>do not collect personal data</b>. We use no cookies, advertising, tracking or analytics. If you write to the contact email, we use your email address and message only to reply, and we do not share them.", None),
@@ -408,9 +408,8 @@ def chef_policy(lang):
     t = L[lang]; return policy(lang, t["pol_h"], t["pol_sub"], t["pol"])
 
 def general_policy(lang):
-    t = L[lang]; g = t["gpol"]; tp = t["tools_pages"]
-    links = [("chefLab", "ChefLab")] + [(tp[k]["slug"], tp[k]["h"]) for k in ("notif", "finder")]
-    extra = f'<h2>{g["apps_h"]}</h2><p>{g["apps_p"]}</p><ul>' + "".join(f'<li><a href="../{sl}/privacy/">{n}</a></li>' for sl, n in links) + "</ul>"
+    g = L[lang]["gpol"]
+    extra = f'<h2>{g["apps_h"]}</h2><p>{g["apps_p"]} <a href="../">{g["apps_link"]}</a></p>'
     return policy(lang, g["h"], g["sub"], g["sections"], extra)
 
 def tool_policy(lang, k):
@@ -474,7 +473,7 @@ if __name__ == "__main__":
         t = L[lang]; pre = t["prefix"]
         write(f"{pre}index.html", page(lang, "", t["home_title"], home(lang), "home"))
         write(f"{pre}chefLab/index.html", page(lang, "chefLab", t["chef_title"], chef(lang), "chef", desc=t["chef_lead"]))
-        write(f"{pre}privacy/index.html", page(lang, "privacy", t["gpol"]["title"], general_policy(lang), "priv"))
+        write(f"{pre}privacy/index.html", page(lang, "privacy", t["gpol"]["title"], general_policy(lang), "priv", desc=t["gpol"]["h"]))
         write(f"{pre}chefLab/privacy/index.html", page(lang, "chefLab/privacy", t["pol_title"], chef_policy(lang), "chef"))
         urls += [BASE + pre, BASE + pre + "chefLab/", BASE + pre + "chefLab/privacy/", BASE + pre + "privacy/"]
         for k, d in t["tools_pages"].items():
