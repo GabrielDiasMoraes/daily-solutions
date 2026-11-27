@@ -33,7 +33,7 @@ L = {
   "hero_p": "Feitos por Gabriel Dias Moraes: um caderno de receitas para a cozinha e editores para quem desenvolve em Unity.",
   "apps": "Apps", "tools": "Ferramentas para Unity",
   "chef_card": "Caderno de receitas com etapas, timers, fotos, variações e lista de compras. Funciona sem internet e tem app para o relógio.",
-  "more": "Saiba mais", "privacy": "Privacidade", "info": "Mais informações", "assetstore": "Ver todos na Unity Asset Store",
+  "more": "Saiba mais", "privacy": "Privacidade", "info": "Mais informações", "assetstore": "Ver todos na Unity Asset Store", "assetpkg": "Ver na Unity Asset Store", "shots_tool": "Veja no editor",
   "notif": "Editor fácil de instalar e manter para notificações push locais em iOS e Android.",
   "finder": "Ferramenta para o Unity Editor que encontra referências de assets entre assets e GameObjects de uma cena, sem rodar o Find References em cada objeto.",
   "contact": "Contato", "contact_p": "Dúvidas, sugestões ou problemas:",
@@ -158,7 +158,7 @@ L = {
   "hero_p": "Made by Gabriel Dias Moraes: a recipe notebook for the kitchen and editors for Unity developers.",
   "apps": "Apps", "tools": "Unity tools",
   "chef_card": "A recipe notebook with steps, timers, photos, variations and a shopping list. Works offline and has a watch app.",
-  "more": "Learn more", "privacy": "Privacy", "info": "More information", "assetstore": "See everything on the Unity Asset Store",
+  "more": "Learn more", "privacy": "Privacy", "info": "More information", "assetstore": "See everything on the Unity Asset Store", "assetpkg": "See it on the Unity Asset Store", "shots_tool": "See it in the editor",
   "notif": "An easy-to-install, easy-to-maintain editor for local push notifications on iOS and Android.",
   "finder": "A Unity Editor tool that finds asset references between assets and GameObjects in a scene, without running Find References on each object.",
   "contact": "Contact", "contact_p": "Questions, suggestions or problems:",
@@ -275,14 +275,16 @@ L = {
  },
 }
 
-LOGO = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><text x="16" y="21.5" text-anchor="middle" font-size="14" font-weight="800" font-family="system-ui, sans-serif" fill="var(--bg)">DS</text></svg>'
 CHEF_ICON = '<svg class="app-ico" viewBox="0 0 64 64" role="img" aria-label="ChefLab"><rect width="64" height="64" rx="14" fill="#C84B28"/><path d="M20 30a8 8 0 0 1 2-15 10 10 0 0 1 20 0 8 8 0 0 1 2 15v14a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" fill="#fff"/><path d="M26 34v10m6-10v10m6-10v10" stroke="#C84B28" stroke-width="3" stroke-linecap="round"/></svg>'
-FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#C84B28"/><text x="16" y="21.5" text-anchor="middle" font-size="14" font-weight="800" font-family="system-ui, sans-serif" fill="#fff">DS</text></svg>'
+
+FAV = {"daily-notifications": "dn/favicon.png", "daily-asset-finder": "daf/favicon.png", "chefLab": "chef-favicon.svg"}
 
 def page(lang, slug, title, body, nav, desc=None, nofollow=False):
     t = L[lang]; o = L[t["other"]]
     depth = (1 if t["prefix"] else 0) + (slug.count("/") + 1 if slug else 0)
     root = "../" * depth
+    fav = next((v for k, v in FAV.items() if slug.startswith(k)), "icon-64.png")
+    fav_type = "image/svg+xml" if fav.endswith(".svg") else "image/png"
     def href(l, s): return root + L[l]["prefix"] + (s + "/" if s else "")
     pt_url = BASE + L["pt"]["prefix"] + (slug + "/" if slug else "")
     en_url = BASE + L["en"]["prefix"] + (slug + "/" if slug else "")
@@ -297,7 +299,7 @@ def page(lang, slug, title, body, nav, desc=None, nofollow=False):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc or t["meta_desc"]}">
 <meta property="og:type" content="website">
-<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/{fav}" type="{fav_type}">
 <link rel="alternate" hreflang="pt-BR" href="{pt_url}">
 <link rel="alternate" hreflang="en" href="{en_url}">
 <link rel="alternate" hreflang="x-default" href="{pt_url}">
@@ -306,7 +308,7 @@ def page(lang, slug, title, body, nav, desc=None, nofollow=False):
 <body>
 <a class="skip" href="#main">{t["skip"]}</a>
 <header class="site"><div class="wrap">
-  <a class="brand" href="{href(lang, "")}">{LOGO}<span>Daily Solutions</span></a>
+  <a class="brand" href="{href(lang, "")}"><img class="logo" src="{root}assets/logo.webp" width="28" height="28" alt=""><span>Daily Solutions</span></a>
   <nav aria-label="Menu">
     <a href="{href(lang, "")}"{cur("home")}>{t["nav"]["home"]}</a>
     <a href="{href(lang, "chefLab")}"{cur("chef")}>{t["nav"]["chef"]}</a>
@@ -351,10 +353,12 @@ def home(lang):
 <section class="block alt"><div class="wrap">
   <h2>{t["tools"]}</h2>
   <div class="grid">
-    <article class="card"><h3>Daily Notifications</h3><p>{t["notif"]}</p>
-      <div class="links"><a href="{tp["notif"]["slug"]}/">{t["info"]}</a><a href="{tp["notif"]["slug"]}/privacy/">{t["privacy"]}</a></div></article>
-    <article class="card"><h3>Daily Asset Finder</h3><p>{t["finder"]}</p>
-      <div class="links"><a href="{tp["finder"]["slug"]}/">{t["info"]}</a><a href="{tp["finder"]["slug"]}/privacy/">{t["privacy"]}</a></div></article>
+    <article class="card app"><img class="app-ico" src="{"../" if lang == "en" else ""}assets/dn/icon.webp" width="64" height="64" alt="">
+      <div class="stack"><h3>Daily Notifications</h3><p>{t["notif"]}</p>
+      <div class="links"><a href="{tp["notif"]["slug"]}/">{t["info"]}</a><a href="{tp["notif"]["slug"]}/privacy/">{t["privacy"]}</a></div></div></article>
+    <article class="card app"><img class="app-ico" src="{"../" if lang == "en" else ""}assets/daf/icon.webp" width="64" height="64" alt="">
+      <div class="stack"><h3>Daily Asset Finder</h3><p>{t["finder"]}</p>
+      <div class="links"><a href="{tp["finder"]["slug"]}/">{t["info"]}</a><a href="{tp["finder"]["slug"]}/privacy/">{t["privacy"]}</a></div></div></article>
   </div>
   <p class="after"><a href="https://assetstore.unity.com/publishers/52635">{t["assetstore"]}</a></p>
 </div></section>
@@ -438,6 +442,21 @@ DaysNotificationManager.PostNotification(data);"""
 def code(c): return "<pre><code>" + c.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") + "</code></pre>"
 def ol(items): return "<ol>" + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
 
+ASSET_PKG = {"notif": "189874", "finder": "215380"}
+
+SHOTS = {
+ "notif": {"dir": "dn", "pt": ["Editor de notificações: título, texto, horário, ícones e canal de cada notificação.", "Configuração dos canais do Android: importância, luzes, vibração e emblema.", "Sample do pacote para testar o envio por chave ou por dados."],
+           "en": ["Notification editor: title, text, time, icons and channel for each notification.", "Android channel configuration: importance, lights, vibration and badge.", "Package sample to test sending by key or by data."]},
+ "finder": {"dir": "daf", "pt": ["Encontra as referências do asset selecionado no projeto e na cena.", "Janelas Game Refs e Project Refs listam os resultados e levam até eles.", "As referências ficam em cache, sem precisar buscar de novo."],
+            "en": ["Finds the references of the selected asset in the project and in the scene.", "Game Refs and Project Refs windows list the results and jump to them.", "References are cached, so there is no need to search again."]},
+}
+
+def gallery(lang, k):
+    t = L[lang]; sh = SHOTS[k]; up = "../" * (2 if lang == "en" else 1)
+    figs = "".join(f'<figure class="gal"><img src="{up}assets/{sh["dir"]}/{i}.webp" width="1201" height="648" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>'
+                   for i, c in enumerate(sh[lang], 1))
+    return f'<section class="block alt"><div class="wrap"><h2>{t["shots_tool"]}</h2><div class="gals">{figs}</div></div></section>'
+
 def tool(lang, k):
     t = L[lang]; d = t["tools_pages"][k]
     reqs = "<ul>" + "".join(f"<li>{r}</li>" for r in d["req"]) + "</ul>"
@@ -447,11 +466,13 @@ def tool(lang, k):
                f'<h3>{t["editor"]}</h3><p>{d["ed_android"]}</p>{ol(d["ed_android_steps"])}<p>{d["ed_notif"]}</p>{ol(d["ed_notif_steps"])}')
     else:
         how = f'<p>{d["why"]}</p>{ol(d["steps"])}'
-    return f'''<section class="hero"><div class="wrap">
+    return f'''<section class="hero app-hero"><div class="wrap">
+  <img class="app-ico" src="{"../" * (2 if lang == "en" else 1)}assets/{SHOTS[k]["dir"]}/icon.webp" width="84" height="84" alt="">
   <h1>{d["h"]}</h1>
   <p class="lead">{d["lead"]}</p>
-  <div class="cta"><a class="btn" href="https://assetstore.unity.com/publishers/52635">{t["assetstore"]}</a><a href="privacy/">{t["tool_priv"]}</a></div>
+  <div class="cta"><a class="btn" href="https://assetstore.unity.com/packages/package/{ASSET_PKG[k]}">{t["assetpkg"]}</a><a href="privacy/">{t["tool_priv"]}</a></div>
 </div></section>
+{gallery(lang, k)}
 <section class="block"><div class="wrap policy">
   <h2>{t["req"]}</h2>{reqs}
   <h2>{t["howto"]}</h2>{how}
@@ -481,8 +502,8 @@ if __name__ == "__main__":
             write(f"{pre}{sl}/index.html", page(lang, sl, d["title"], tool(lang, k), "", desc=d["lead"]))
             write(f"{pre}{sl}/privacy/index.html", page(lang, sl + "/privacy", t["tpol"][k]["title"], tool_policy(lang, k), ""))
             urls += [BASE + pre + sl + "/", BASE + pre + sl + "/privacy/"]
-    write("404.html", page("pt", "", "404 · Daily Solutions", notfound("pt"), "").replace('href="favicon.svg"', 'href="' + BASE + 'favicon.svg"').replace('href="styles.css"', 'href="' + BASE + 'styles.css"'))
-    write("favicon.svg", FAVICON)
+    write("404.html", page("pt", "", "404 · Daily Solutions", notfound("pt"), "").replace('href="assets/', 'href="' + BASE + 'assets/').replace('src="assets/', 'src="' + BASE + 'assets/').replace('href="styles.css"', 'href="' + BASE + 'styles.css"'))
+    write("assets/chef-favicon.svg", CHEF_ICON.replace('<svg class="app-ico" ', '<svg xmlns="http://www.w3.org/2000/svg" '))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     print("gerado:", len(urls), "páginas")

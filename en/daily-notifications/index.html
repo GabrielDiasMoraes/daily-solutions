@@ -8,7 +8,7 @@
 <meta property="og:title" content="Daily Notifications · Daily Solutions">
 <meta property="og:description" content="An easy-to-install, easy-to-use plugin for local push notifications on iOS and Android, with easy notification maintenance through asset bundles.">
 <meta property="og:type" content="website">
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/dn/favicon.png" type="image/png">
 <link rel="alternate" hreflang="pt-BR" href="https://gabrieldiasmoraes.github.io/daily-solutions/daily-notifications/">
 <link rel="alternate" hreflang="en" href="https://gabrieldiasmoraes.github.io/daily-solutions/en/daily-notifications/">
 <link rel="alternate" hreflang="x-default" href="https://gabrieldiasmoraes.github.io/daily-solutions/daily-notifications/">
@@ -17,7 +17,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-  <a class="brand" href="../../en/"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><text x="16" y="21.5" text-anchor="middle" font-size="14" font-weight="800" font-family="system-ui, sans-serif" fill="var(--bg)">DS</text></svg><span>Daily Solutions</span></a>
+  <a class="brand" href="../../en/"><img class="logo" src="../../assets/logo.webp" width="28" height="28" alt=""><span>Daily Solutions</span></a>
   <nav aria-label="Menu">
     <a href="../../en/">Home</a>
     <a href="../../en/chefLab/">ChefLab</a>
@@ -26,11 +26,13 @@
   </nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero app-hero"><div class="wrap">
+  <img class="app-ico" src="../../assets/dn/icon.webp" width="84" height="84" alt="">
   <h1>Daily Notifications</h1>
   <p class="lead">An easy-to-install, easy-to-use plugin for local push notifications on iOS and Android, with easy notification maintenance through asset bundles.</p>
-  <div class="cta"><a class="btn" href="https://assetstore.unity.com/publishers/52635">See everything on the Unity Asset Store</a><a href="privacy/">Privacy Policy</a></div>
+  <div class="cta"><a class="btn" href="https://assetstore.unity.com/packages/package/189874">See it on the Unity Asset Store</a><a href="privacy/">Privacy Policy</a></div>
 </div></section>
+<section class="block alt"><div class="wrap"><h2>See it in the editor</h2><div class="gals"><figure class="gal"><img src="../../assets/dn/1.webp" width="1201" height="648" alt="Notification editor: title, text, time, icons and channel for each notification." loading="lazy"><figcaption>Notification editor: title, text, time, icons and channel for each notification.</figcaption></figure><figure class="gal"><img src="../../assets/dn/2.webp" width="1201" height="648" alt="Android channel configuration: importance, lights, vibration and badge." loading="lazy"><figcaption>Android channel configuration: importance, lights, vibration and badge.</figcaption></figure><figure class="gal"><img src="../../assets/dn/3.webp" width="1201" height="648" alt="Package sample to test sending by key or by data." loading="lazy"><figcaption>Package sample to test sending by key or by data.</figcaption></figure></div></div></section>
 <section class="block"><div class="wrap policy">
   <h2>Requirements</h2><ul><li>Unity 2018.3 or above</li><li>Android 4.4+ (API 19)</li><li>iOS 10.0+</li></ul>
   <h2>How to use</h2><h3>In code</h3><p>First, initialize the plugin by passing the <code>DaysNotificationConfigurationItem</code> object, which can be created manually or loaded through Addressables.</p><p>Manually:</p><pre><code>DaysNotificationManager.Initialize(new DaysNotificationConfigurationItem());</code></pre><p>Addressables:</p><pre><code>Addressables.UpdateCatalogs();

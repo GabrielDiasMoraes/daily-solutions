@@ -8,7 +8,7 @@
 <meta property="og:title" content="Daily Asset Finder · Daily Solutions">
 <meta property="og:description" content="Ferramenta do Unity Editor que encontra referências de assets entre todos os outros assets e os GameObjects da cena, sem rodar o Find References em cada objeto.">
 <meta property="og:type" content="website">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/daf/favicon.png" type="image/png">
 <link rel="alternate" hreflang="pt-BR" href="https://gabrieldiasmoraes.github.io/daily-solutions/daily-asset-finder/">
 <link rel="alternate" hreflang="en" href="https://gabrieldiasmoraes.github.io/daily-solutions/en/daily-asset-finder/">
 <link rel="alternate" hreflang="x-default" href="https://gabrieldiasmoraes.github.io/daily-solutions/daily-asset-finder/">
@@ -17,7 +17,7 @@
 <body>
 <a class="skip" href="#main">Ir para o conteúdo</a>
 <header class="site"><div class="wrap">
-  <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><text x="16" y="21.5" text-anchor="middle" font-size="14" font-weight="800" font-family="system-ui, sans-serif" fill="var(--bg)">DS</text></svg><span>Daily Solutions</span></a>
+  <a class="brand" href="../"><img class="logo" src="../assets/logo.webp" width="28" height="28" alt=""><span>Daily Solutions</span></a>
   <nav aria-label="Menu">
     <a href="../">Início</a>
     <a href="../chefLab/">ChefLab</a>
@@ -26,11 +26,13 @@
   </nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero app-hero"><div class="wrap">
+  <img class="app-ico" src="../assets/daf/icon.webp" width="84" height="84" alt="">
   <h1>Daily Asset Finder</h1>
   <p class="lead">Ferramenta do Unity Editor que encontra referências de assets entre todos os outros assets e os GameObjects da cena, sem rodar o Find References em cada objeto.</p>
-  <div class="cta"><a class="btn" href="https://assetstore.unity.com/publishers/52635">Ver todos na Unity Asset Store</a><a href="privacy/">Política de Privacidade</a></div>
+  <div class="cta"><a class="btn" href="https://assetstore.unity.com/packages/package/215380">Ver na Unity Asset Store</a><a href="privacy/">Política de Privacidade</a></div>
 </div></section>
+<section class="block alt"><div class="wrap"><h2>Veja no editor</h2><div class="gals"><figure class="gal"><img src="../assets/daf/1.webp" width="1201" height="648" alt="Encontra as referências do asset selecionado no projeto e na cena." loading="lazy"><figcaption>Encontra as referências do asset selecionado no projeto e na cena.</figcaption></figure><figure class="gal"><img src="../assets/daf/2.webp" width="1201" height="648" alt="Janelas Game Refs e Project Refs listam os resultados e levam até eles." loading="lazy"><figcaption>Janelas Game Refs e Project Refs listam os resultados e levam até eles.</figcaption></figure><figure class="gal"><img src="../assets/daf/3.webp" width="1201" height="648" alt="As referências ficam em cache, sem precisar buscar de novo." loading="lazy"><figcaption>As referências ficam em cache, sem precisar buscar de novo.</figcaption></figure></div></div></section>
 <section class="block"><div class="wrap policy">
   <h2>Requisitos</h2><ul><li>Unity 2018.1 ou superior</li></ul>
   <h2>Como usar</h2><p>É muito útil com <a href="https://unity.com/pt/how-to/architect-game-code-scriptable-objects">Scriptable Object Architecture</a>: fica fácil achar as referências de cada Scriptable Object no projeto e na hierarquia da cena atual. Funciona com qualquer tipo de asset, não só Scriptable Objects.</p><ol><li>Para as referências do projeto, primeiro faça o cache das referências de todos os assets. Pode demorar, então versione o arquivo <code>CacheReferece.asset</code> quando terminar. Use o menu <code>Tools/Daily Solutions/Daily Asset Finder/Cache References</code> e espere terminar. (No futuro será possível fazer cache de um arquivo ou de uma pasta recursivamente.)</li><li>Selecione o asset na janela Project: aparecem indicadores na própria janela Project e também na janela Hierarchy.</li><li>A <b>seta vermelha para a esquerda</b> indica que aquele item referencia o asset selecionado; a <b>seta vermelha para baixo</b> indica que o GameObject é pai de um GameObject que referencia o asset selecionado.</li><li><b>Game Refs</b> abre a lista de GameObjects que referenciam o asset; <b>Proj. Refs</b> abre a lista de assets do projeto que referenciam o asset. Clique em cada botão para ver onde o item está.</li></ol>
