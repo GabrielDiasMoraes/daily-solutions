@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gabrieldiasmoraes.github.io/daily-solutions/sitemap.xml
