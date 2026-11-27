@@ -78,7 +78,7 @@ L = {
   "about_h": "Sobre mim",
   "about_p": "Sou Gabriel Dias Moraes, desenvolvedor de jogos em Unity. Uso este site para mostrar como usar os meus editores e plugins para Unity e para apresentar os meus apps. Fique à vontade para me escrever.",
   "req": "Requisitos", "howto": "Como usar", "code": "No código", "editor": "No editor",
-  "tool_priv": "Política de Privacidade", "back_home": "Voltar para todos os projetos",
+  "tool_priv": "Política de Privacidade", "back_home": "Voltar para todos os projetos", "back_all": "Todos os projetos", "back_home_nav": "Início",
   "tools_pages": {
    "notif": {"slug": "daily-notifications", "title": "Daily Notifications · Daily Solutions", "h": "Daily Notifications",
      "lead": "Plugin fácil de instalar e usar para notificações push locais em iOS e Android, com manutenção simples das notificações por asset bundles.",
@@ -203,7 +203,7 @@ L = {
   "about_h": "About me",
   "about_p": "I'm Gabriel Dias Moraes, a Unity game developer. I use this site to show how to use my Unity editors and plugins and to present my apps. Feel free to email me to ask anything.",
   "req": "Requirements", "howto": "How to use", "code": "In code", "editor": "In the editor",
-  "tool_priv": "Privacy Policy", "back_home": "Back to all projects",
+  "tool_priv": "Privacy Policy", "back_home": "Back to all projects", "back_all": "All projects", "back_home_nav": "Home",
   "tools_pages": {
    "notif": {"slug": "daily-notifications", "title": "Daily Notifications · Daily Solutions", "h": "Daily Notifications",
      "lead": "An easy-to-install, easy-to-use plugin for local push notifications on iOS and Android, with easy notification maintenance through asset bundles.",
@@ -286,6 +286,14 @@ def page(lang, slug, title, body, nav, desc=None, nofollow=False):
     fav = next((v for k, v in FAV.items() if slug.startswith(k)), "icon-64.png")
     fav_type = "image/svg+xml" if fav.endswith(".svg") else "image/png"
     def href(l, s): return root + L[l]["prefix"] + (s + "/" if s else "")
+    # botão de voltar: projeto -> início; política de um projeto -> página do projeto; política geral -> início
+    names = {"chefLab": "ChefLab", "daily-notifications": "Daily Notifications", "daily-asset-finder": "Daily Asset Finder"}
+    top = slug.split("/")[0]
+    if slug in names: tgt, lab = "", t["back_all"]
+    elif slug.endswith("/privacy") and top in names: tgt, lab = top, names[top]
+    elif slug == "privacy": tgt, lab = "", t["back_home_nav"]
+    else: tgt = None
+    back = "" if tgt is None else f'<div class="wrap back{" policy" if slug.endswith("privacy") else ""}"><a href="{href(lang, tgt)}"><span aria-hidden="true">←</span> {lab}</a></div>\n'
     pt_url = BASE + L["pt"]["prefix"] + (slug + "/" if slug else "")
     en_url = BASE + L["en"]["prefix"] + (slug + "/" if slug else "")
     cur = lambda k: ' aria-current="page"' if nav == k else ""
@@ -317,7 +325,7 @@ def page(lang, slug, title, body, nav, desc=None, nofollow=False):
   </nav>
 </div></header>
 <main id="main">
-{body}
+{back}{body}
 </main>
 <footer class="site"><div class="wrap">
   <span>© 2026 Daily Solutions · {t["footer"]}</span>

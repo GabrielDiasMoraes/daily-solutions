@@ -89,3 +89,8 @@ img.app-ico, img.logo, .app-hero img.app-ico, .card.app img.app-ico { border-rad
 
 h1, h2, h3, .brand { font-family: var(--serif); font-weight: 700; }
 .brand { font-size: 21px; }
+
+.back { padding-top: 18px; }
+.back a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); text-decoration: none; background: var(--surface); }
+.back a:hover { color: var(--ink); border-color: var(--link); }
+.back + .hero { padding-top: 24px; }
