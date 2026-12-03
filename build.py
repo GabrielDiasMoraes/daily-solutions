@@ -55,7 +55,7 @@ L = {
   ],
   "watch_h": "No pulso",
   "watch_p": "No relógio Wear OS: mise en place, etapas e timers, com a coroa para rolar a lista, tile de compras e tile de timers. Se você usa uma pulseira sem aplicativos, como a Mi Band, o ChefLab manda o aviso de timer para ela.",
-  "shots_h": "Telas", "shots": ["Celular", "Tablet", "Relógio"], "shot_ph": "Captura de tela em breve",
+  "shots_h": "Telas", "shots": ["Celular", "Tablet", "Relógio"], "shot_ph": "Captura de tela em breve", "shot_alts": ["Caderno de receitas", "Importar receitas de texto ou foto", "Modo Bancada com timers", "Menu colorido pronto para imprimir", "Modo profissional: produtos", "Ficha técnica com custo e preço de venda", "Lista de compras no relógio", "Mise en place no relógio", "Etapa atual no relógio", "Timers no relógio"],
   "priv_h": "Privacidade em primeiro lugar",
   "priv_p": "Sem conta, sem anúncios e sem rastreamento. As suas receitas ficam só no seu aparelho.",
   "priv_link": "Ler a Política de Privacidade",
@@ -180,7 +180,7 @@ L = {
   ],
   "watch_h": "On your wrist",
   "watch_p": "On a Wear OS watch: mise en place, steps and timers, with the crown to scroll, a shopping tile and a timers tile. If you use a band without apps, like the Mi Band, ChefLab sends the timer alert to it.",
-  "shots_h": "Screens", "shots": ["Phone", "Tablet", "Watch"], "shot_ph": "Screenshot coming soon",
+  "shots_h": "Screens", "shots": ["Phone", "Tablet", "Watch"], "shot_ph": "Screenshot coming soon", "shot_alts": ["Recipe notebook", "Import recipes from text or photo", "Kitchen Mode with timers", "Colorful menu ready to print", "Professional mode: products", "Technical sheet with cost and sale price", "Shopping list on the watch", "Mise en place on the watch", "Current step on the watch", "Timers on the watch"],
   "priv_h": "Privacy first",
   "priv_p": "No account, no ads and no tracking. Your recipes stay on your device.",
   "priv_link": "Read the Privacy Policy",
@@ -382,7 +382,13 @@ def home(lang):
 def chef(lang):
     t = L[lang]
     feats = "".join(f'<li class="feat">{icon(i)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, h, p in t["feats"])
-    shots = "".join(f'<figure class="shot"><div class="ph" role="img" aria-label="{t["shot_ph"]}"><span>{t["shot_ph"]}</span></div><figcaption>{n}</figcaption></figure>' for n in t["shots"])
+    base = "../assets/chef/" if lang == "pt" else "../../assets/chef/"
+    def row(pre, ids, w, h, alts):
+        return "".join(f'<img src="{base}{lang}-{pre}-{i}.webp" width="{w}" height="{h}" loading="lazy" alt="{a}">' for i, a in zip(ids, alts))
+    alts = t["shot_alts"]
+    shots = (f'<h3>{t["shots"][0]}</h3><div class="shotrow">{row("phone", [1, 2, 3, 4, 5, 6], 270, 480, alts[:6])}</div>'
+             f'<h3>{t["shots"][1]}</h3><div class="shotrow">{row("tablet-10in", [1, 4, 6], 480, 300, [alts[0], alts[3], alts[5]])}</div>'
+             f'<h3>{t["shots"][2]}</h3><div class="shotrow">{row("wear", [1, 2, 3, 4], 220, 220, alts[6:10])}</div>')
     cta = f'<a class="btn" href="{STORE}">{t["play"]}</a>' if STORE else f'<span class="btn off" aria-disabled="true">{t["soon"]}</span>'
     return f'''<section class="hero app-hero"><div class="wrap">
   {CHEF_ICON}
@@ -400,7 +406,7 @@ def chef(lang):
 </div></section>
 <section class="block"><div class="wrap">
   <h2>{t["shots_h"]}</h2>
-  <div class="shots">{shots}</div>
+  <div class="shotgal">{shots}</div>
 </div></section>
 <section class="block alt"><div class="wrap two">
   <div><h2>{t["priv_h"]}</h2><p>{t["priv_p"]}</p><p><a href="privacy/">{t["priv_link"]}</a></p></div>
