@@ -146,7 +146,9 @@ L = {
      ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None)]},
   },
   "nf_title": "Página não encontrada", "nf_p": "Esse endereço não existe.", "nf_back": "Voltar ao início",
-  "footer": "Gabriel Dias Moraes",
+  "footer": "Gomes Dias Moraes Ltda · CNPJ 59.437.478/0001-26 · Curitiba/PR",
+  "co_h": "Sobre a empresa",
+  "co_p": "Daily Solutions é o nome fantasia de <b>Gomes Dias Moraes Ltda</b>, microempresa (ME).<br>CNPJ 59.437.478/0001-26 · NIRE 41213260356 · Início das atividades: 11/02/2025<br>Sede: Av. João Gualberto, 1342, sala 505, Alto da Glória, Curitiba/PR, CEP 80030-000<br>CNAE 6201-5/01, 6202-3/00, 6203-1/00 e 8599-6/99",
  },
  "en": {
   "lang": "en", "name": "English", "other": "pt", "prefix": "en/",
@@ -271,7 +273,9 @@ L = {
      ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None)]},
   },
   "nf_title": "Page not found", "nf_p": "That address does not exist.", "nf_back": "Back to home",
-  "footer": "Gabriel Dias Moraes",
+  "footer": "Gomes Dias Moraes Ltda · CNPJ 59.437.478/0001-26 · Curitiba, Brazil",
+  "co_h": "About the company",
+  "co_p": "Daily Solutions is the trade name of <b>Gomes Dias Moraes Ltda</b>, a Brazilian micro-enterprise (ME).<br>CNPJ (Brazilian tax ID) 59.437.478/0001-26 · NIRE 41213260356 · Operating since 11/02/2025<br>Headquarters: Av. João Gualberto, 1342, room 505, Alto da Glória, Curitiba/PR, CEP 80030-000, Brazil<br>CNAE 6201-5/01, 6202-3/00, 6203-1/00 and 8599-6/99",
  },
 }
 
@@ -373,6 +377,10 @@ def home(lang):
 <section class="block"><div class="wrap">
   <h2>{t["about_h"]}</h2>
   <p>{t["about_p"]}</p>
+</div></section>
+<section class="block"><div class="wrap">
+  <h2>{t["co_h"]}</h2>
+  <p>{t["co_p"]}</p>
 </div></section>
 <section class="block alt"><div class="wrap">
   <h2>{t["contact"]}</h2>
