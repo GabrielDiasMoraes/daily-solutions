@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Gera o site (PT na raiz, EN em /en/) a partir dos textos abaixo. Uso: python3 build.py
 O HTML gerado é versionado: o GitHub Pages só serve os arquivos."""
-import os, shutil
+import os, shutil, urllib.parse
 
 BASE = "https://gabrieldiasmoraes.github.io/daily-solutions/"
 EMAIL = "contact.dailysolutions@gmail.com"
+WEB = "https://cheflab.web.app"
 STORE = None  # endereço da Google Play quando o app for publicado
 
 # ícones simples (24x24, traço) para os recursos do ChefLab
@@ -40,8 +41,9 @@ L = {
   "chef_title": "ChefLab · Daily Solutions",
   "chef_h": "ChefLab",
   "chef_lead": "O seu caderno de receitas, feito para cozinhar de mãos sujas: etapas claras, timers que avisam na hora e tudo guardado no seu aparelho.",
-  "soon": "Em breve na Google Play", "play": "Disponível na Google Play",
-  "platforms": "Android · Wear OS",
+  "soon": "Em breve na Google Play", "play": "Disponível na Google Play", "web": "Abrir no navegador", "beta": "Participar do beta Android",
+  "beta_subj": "Beta do ChefLab (Android)", "beta_body": "Quero participar do beta do ChefLab. O e-mail da minha conta Google (a do Android) é: ",
+  "platforms": "Android · Wear OS · Web",
   "feat_h": "O que faz",
   "feats": [
     ("book", "Receitas estruturadas", "Ingredientes por grupo, rendimento escalável e etapas com timer."),
@@ -51,6 +53,10 @@ L = {
     ("layers", "Variações", "Receitas parecidas, como dry shake e reverse dry shake, viram abas na mesma página."),
     ("tag", "Técnicas", "Escreva o nome de uma técnica na etapa e o app completa com a explicação."),
     ("cart", "Lista de compras", "Montada a partir das receitas e agrupada por seção do mercado."),
+    ("tag", "Modo profissional", "Cadastro de produtos com custo e calorias e ficha técnica de cada receita, com custo, calorias e preço de venda."),
+    ("book", "Cadernos", "Vários cadernos, cada um com a sua cor e o seu ícone."),
+    ("share", "Cozinhar em grupo", "Compartilhe um caderno por link de convite com quem cozinha com você."),
+    ("camera", "Importar receitas", "Cole um texto ou fotografe a página de um caderno: o app monta a receita."),
     ("share", "Trocar receitas", "Exporte e importe arquivos .cheflab com amigos, sem perder as suas."),
   ],
   "watch_h": "No pulso",
@@ -75,8 +81,6 @@ L = {
    ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None),
   ],
 
-  "about_h": "Sobre mim",
-  "about_p": "Sou Gabriel Dias Moraes, desenvolvedor de jogos em Unity. Uso este site para mostrar como usar os meus editores e plugins para Unity e para apresentar os meus apps. Fique à vontade para me escrever.",
   "req": "Requisitos", "howto": "Como usar", "code": "No código", "editor": "No editor",
   "tool_priv": "Política de Privacidade", "back_home": "Voltar para todos os projetos", "back_all": "Todos os projetos", "back_home_nav": "Início",
   "tools_pages": {
@@ -147,8 +151,6 @@ L = {
   },
   "nf_title": "Página não encontrada", "nf_p": "Esse endereço não existe.", "nf_back": "Voltar ao início",
   "footer": "Gomes Dias Moraes Ltda · CNPJ 59.437.478/0001-26 · Curitiba/PR",
-  "co_h": "Sobre a empresa",
-  "co_p": "Daily Solutions é o nome fantasia de <b>Gomes Dias Moraes Ltda</b>, microempresa (ME).<br>CNPJ 59.437.478/0001-26 · NIRE 41213260356 · Início das atividades: 11/02/2025<br>Sede: Av. João Gualberto, 1342, sala 505, Alto da Glória, Curitiba/PR, CEP 80030-000<br>CNAE 6201-5/01, 6202-3/00, 6203-1/00 e 8599-6/99",
  },
  "en": {
   "lang": "en", "name": "English", "other": "pt", "prefix": "en/",
@@ -167,8 +169,9 @@ L = {
   "chef_title": "ChefLab · Daily Solutions",
   "chef_h": "ChefLab",
   "chef_lead": "Your recipe notebook, made for cooking with messy hands: clear steps, timers that alert you on time, and everything kept on your device.",
-  "soon": "Coming soon to Google Play", "play": "Get it on Google Play",
-  "platforms": "Android · Wear OS",
+  "soon": "Coming soon to Google Play", "play": "Get it on Google Play", "web": "Open in your browser", "beta": "Join the Android beta",
+  "beta_subj": "ChefLab beta (Android)", "beta_body": "I would like to join the ChefLab beta. The email of my Google account (the one on my Android) is: ",
+  "platforms": "Android · Wear OS · Web",
   "feat_h": "What it does",
   "feats": [
     ("book", "Structured recipes", "Ingredients by group, scalable yield and steps with timers."),
@@ -178,6 +181,10 @@ L = {
     ("layers", "Variations", "Similar recipes, like dry shake and reverse dry shake, become tabs on the same page."),
     ("tag", "Techniques", "Type a technique name in a step and the app completes it with the explanation."),
     ("cart", "Shopping list", "Built from your recipes and grouped by store section."),
+    ("tag", "Professional mode", "A product catalog with cost and calories, and a technical sheet for each recipe with cost, calories and sale price."),
+    ("book", "Notebooks", "Several notebooks, each with its own color and icon."),
+    ("share", "Cook together", "Share a notebook with an invite link to whoever cooks with you."),
+    ("camera", "Import recipes", "Paste a text or photograph a page of your notebook: the app builds the recipe."),
     ("share", "Share recipes", "Export and import .cheflab files with friends without losing your own."),
   ],
   "watch_h": "On your wrist",
@@ -202,8 +209,6 @@ L = {
    ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None),
   ],
 
-  "about_h": "About me",
-  "about_p": "I'm Gabriel Dias Moraes, a Unity game developer. I use this site to show how to use my Unity editors and plugins and to present my apps. Feel free to email me to ask anything.",
   "req": "Requirements", "howto": "How to use", "code": "In code", "editor": "In the editor",
   "tool_priv": "Privacy Policy", "back_home": "Back to all projects", "back_all": "All projects", "back_home_nav": "Home",
   "tools_pages": {
@@ -274,8 +279,6 @@ L = {
   },
   "nf_title": "Page not found", "nf_p": "That address does not exist.", "nf_back": "Back to home",
   "footer": "Gomes Dias Moraes Ltda · CNPJ 59.437.478/0001-26 · Curitiba, Brazil",
-  "co_h": "About the company",
-  "co_p": "Daily Solutions is the trade name of <b>Gomes Dias Moraes Ltda</b>, a Brazilian micro-enterprise (ME).<br>CNPJ (Brazilian tax ID) 59.437.478/0001-26 · NIRE 41213260356 · Operating since 11/02/2025<br>Headquarters: Av. João Gualberto, 1342, room 505, Alto da Glória, Curitiba/PR, CEP 80030-000, Brazil<br>CNAE 6201-5/01, 6202-3/00, 6203-1/00 and 8599-6/99",
  },
 }
 
@@ -374,14 +377,6 @@ def home(lang):
   </div>
   <p class="after"><a href="https://assetstore.unity.com/publishers/52635">{t["assetstore"]}</a></p>
 </div></section>
-<section class="block"><div class="wrap">
-  <h2>{t["about_h"]}</h2>
-  <p>{t["about_p"]}</p>
-</div></section>
-<section class="block"><div class="wrap">
-  <h2>{t["co_h"]}</h2>
-  <p>{t["co_p"]}</p>
-</div></section>
 <section class="block alt"><div class="wrap">
   <h2>{t["contact"]}</h2>
   <p>{t["contact_p"]} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
@@ -397,7 +392,10 @@ def chef(lang):
     shots = (f'<h3>{t["shots"][0]}</h3><div class="shotrow">{row("phone", [1, 2, 3, 4, 5, 6], 270, 480, alts[:6])}</div>'
              f'<h3>{t["shots"][1]}</h3><div class="shotrow">{row("tablet-10in", [1, 4, 6], 480, 300, [alts[0], alts[3], alts[5]])}</div>'
              f'<h3>{t["shots"][2]}</h3><div class="shotrow">{row("wear", [1, 2, 3, 4], 220, 220, alts[6:10])}</div>')
-    cta = f'<a class="btn" href="{STORE}">{t["play"]}</a>' if STORE else f'<span class="btn off" aria-disabled="true">{t["soon"]}</span>'
+    play = f'<a class="btn" href="{STORE}">{t["play"]}</a>' if STORE else f'<span class="btn off" aria-disabled="true">{t["soon"]}</span>'
+    q = urllib.parse.quote
+    beta = "" if STORE else f'<a class="btn alt" href="mailto:{EMAIL}?subject={q(t["beta_subj"])}&amp;body={q(t["beta_body"])}">{t["beta"]}</a>'
+    cta = f'<a class="btn" href="{WEB}">{t["web"]}</a>{beta}{play}'
     return f'''<section class="hero app-hero"><div class="wrap">
   {CHEF_ICON}
   <h1>{t["chef_h"]}</h1>
