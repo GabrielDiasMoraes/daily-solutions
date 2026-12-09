@@ -154,6 +154,21 @@ L = {
      ("Builds do jogo", "É uma ferramenta de editor: ela não faz parte do jogo que você publica.", None),
      ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None)]},
   },
+  "del_title": "Excluir conta e dados · ChefLab", "del_h": "Excluir conta e dados", "del_sub": "ChefLab · Daily Solutions · atualizada em 09/12/2026",
+  "del": [
+   ("", "O ChefLab não exige conta: você pode usar o app inteiro sem entrar. A conta Google é opcional e serve para compartilhar cadernos e guardá-los na nuvem. Esta página explica como pedir a exclusão da conta e dos dados que o app guarda na nuvem.", None),
+   ("Como excluir pelo app", None, [
+     "Abra o ChefLab e vá em <b>Configurações</b>.",
+     "Em <b>Conta</b>, toque em <b>Excluir conta</b>.",
+     "Confirme. O app pede o login do Google de novo para garantir que é você."]),
+   ("O que é apagado", None, [
+     "Os cadernos que são seus e foram compartilhados são apagados da nuvem, para todas as pessoas que participam.",
+     "Você sai dos cadernos que são de outras pessoas.",
+     "As suas informações de conta e de participante (nome e e-mail) guardadas na nuvem, o token de avisos (push) e o identificador anônimo ligado a elas."]),
+   ("O que continua", "As cópias dos cadernos que estão no seu aparelho continuam nele. Para apagá-las, exclua os cadernos no app ou desinstale o ChefLab.", None),
+   ("Só apagar alguns dados", "Sem excluir a conta, você pode excluir ou parar de compartilhar um caderno (o dono) ou sair dele (quem participa). Isso apaga o caderno da nuvem ou remove você dele.", None),
+   ("Sem acesso ao app", "Se você não consegue abrir o app, escreva para {mail} dizendo o e-mail da sua conta Google e pedindo a exclusão. Respondemos para confirmar.", None),
+  ],
   "nf_title": "Página não encontrada", "nf_p": "Esse endereço não existe.", "nf_back": "Voltar ao início",
   "footer": "Gomes Dias Moraes Ltda · CNPJ 59.437.478/0001-26 · Curitiba/PR",
  },
@@ -287,6 +302,21 @@ L = {
      ("Game builds", "It is an editor tool: it is not part of the game you publish.", None),
      ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None)]},
   },
+  "del_title": "Delete account and data · ChefLab", "del_h": "Delete account and data", "del_sub": "ChefLab · Daily Solutions · updated on 2026-12-09",
+  "del": [
+   ("", "ChefLab does not require an account: you can use the whole app without signing in. A Google account is optional and is used to share notebooks and keep them in the cloud. This page explains how to ask for your account and the data the app keeps in the cloud to be deleted.", None),
+   ("How to delete in the app", None, [
+     "Open ChefLab and go to <b>Settings</b>.",
+     "Under <b>Account</b>, tap <b>Delete account</b> (\"Excluir conta\" in Portuguese).",
+     "Confirm. The app asks you to sign in with Google again to make sure it is you."]),
+   ("What is deleted", None, [
+     "Notebooks you own and shared are deleted from the cloud, for everyone taking part.",
+     "You leave the notebooks owned by other people.",
+     "Your account and participant information (name and email) stored in the cloud, the notification (push) token and the anonymous identifier linked to them."]),
+   ("What stays", "The copies of notebooks on your device stay there. To remove them, delete the notebooks in the app or uninstall ChefLab.", None),
+   ("Deleting only some data", "Without deleting the account, you can delete or stop sharing a notebook (the owner) or leave it (a participant). That removes the notebook from the cloud or removes you from it.", None),
+   ("Cannot open the app", "If you cannot open the app, write to {mail} with the email of your Google account and ask for deletion. We will reply to confirm.", None),
+  ],
   "nf_title": "Page not found", "nf_p": "That address does not exist.", "nf_back": "Back to home",
   "footer": "Gomes Dias Moraes Ltda · CNPJ 59.437.478/0001-26 · Curitiba, Brazil",
  },
@@ -438,6 +468,9 @@ def policy(lang, h, sub, sections, extra=""):
     out.append(extra + "</div></section>")
     return "\n".join(out)
 
+def del_page(lang):
+    t = L[lang]; return policy(lang, t["del_h"], t["del_sub"], t["del"])
+
 def chef_policy(lang):
     t = L[lang]; return policy(lang, t["pol_h"], t["pol_sub"], t["pol"])
 
@@ -526,7 +559,8 @@ if __name__ == "__main__":
         write(f"{pre}chefLab/index.html", page(lang, "chefLab", t["chef_title"], chef(lang), "chef", desc=t["chef_lead"]))
         write(f"{pre}privacy/index.html", page(lang, "privacy", t["gpol"]["title"], general_policy(lang), "priv", desc=t["gpol"]["h"]))
         write(f"{pre}chefLab/privacy/index.html", page(lang, "chefLab/privacy", t["pol_title"], chef_policy(lang), "chef"))
-        urls += [BASE + pre, BASE + pre + "chefLab/", BASE + pre + "chefLab/privacy/", BASE + pre + "privacy/"]
+        write(f"{pre}chefLab/delete-account/index.html", page(lang, "chefLab/delete-account", t["del_title"], del_page(lang), "chef"))
+        urls += [BASE + pre, BASE + pre + "chefLab/", BASE + pre + "chefLab/privacy/", BASE + pre + "chefLab/delete-account/", BASE + pre + "privacy/"]
         for k, d in t["tools_pages"].items():
             sl = d["slug"]
             write(f"{pre}{sl}/index.html", page(lang, sl, d["title"], tool(lang, k), "", desc=d["lead"]))
