@@ -65,10 +65,11 @@ L = {
   "priv_h": "Privacidade em primeiro lugar",
   "priv_p": "Sem anúncios e sem rastreamento. As suas receitas ficam no seu aparelho; só saem dele se você escolher compartilhar um caderno, e a conta é opcional.",
   "priv_link": "Ler a Política de Privacidade",
-  "pol_title": "Privacidade · ChefLab", "pol_h": "Política de Privacidade", "pol_sub": "ChefLab · atualizada em 09/12/2026",
+  "pol_title": "Privacidade · ChefLab", "pol_h": "Política de Privacidade", "pol_sub": "ChefLab · atualizada em 24/12/2026",
   "pol": [
    ("", "O ChefLab é um caderno de receitas com timers, desenvolvido por Gabriel Dias Moraes (Daily Solutions). Contato: {mail}", None),
-   ("O que o app faz com os seus dados", "O ChefLab não tem anúncios, rastreamento nem ferramentas de análise, e não vende nem repassa os seus dados. As suas receitas, fotos, lista de compras e técnicas ficam <b>no seu aparelho</b> e você pode usar o app inteiro sem criar conta. Só saem dele se você <b>escolher compartilhar um caderno</b> (veja abaixo). Não temos servidor próprio.", None),
+   ("O que o app faz com os seus dados", "O ChefLab não tem anúncios, rastreamento nem ferramentas de análise de uso, e não vende nem repassa os seus dados. As suas receitas, fotos, lista de compras e técnicas ficam <b>no seu aparelho</b> e você pode usar o app inteiro sem criar conta. Só saem dele se você <b>escolher compartilhar um caderno</b>, entrar com a conta Google ou conectar um assistente de IA (veja abaixo).", None),
+   ("Registros de falhas", "Quando o app tem um erro, ele pode enviar um registro curto ao Firebase (Google Cloud): a mensagem de erro, o código, o tipo de navegador ou aparelho e, se houver, o identificador anônimo da sessão. Serve só para corrigir defeitos; não inclui o conteúdo das suas receitas.", None),
    ("Permissões e para que servem", None, [
      "<b>Câmera e fotos:</b> só quando você escolhe fotografar um prato ou escolher uma foto. A foto fica no seu aparelho.",
      "<b>Notificações e alarmes exatos:</b> para avisar, na hora certa, que um timer de cozinha terminou, mesmo com a tela apagada.",
@@ -81,6 +82,11 @@ L = {
      "<b>Avisos (push):</b> se você ativar os avisos de cadernos compartilhados, o app guarda um token de notificação do seu aparelho, ligado ao identificador anônimo, e usa o serviço de mensagens do Firebase (Google) para entregar o aviso. Serve só para avisar que um caderno compartilhado mudou.",
      "<b>Parar e apagar:</b> o dono pode parar de compartilhar ou excluir o caderno, e isso o apaga da nuvem; quem participa pode sair, e todos ficam com a cópia no próprio aparelho. Em Configurações você pode apagar a sua conta e os dados dela na nuvem.",
      "<b>Arquivo <code>.cheflab</code>:</b> você também pode exportar e enviar um arquivo a outra pessoa. Quem recebe vê o que você enviou."]),
+   ("Conector para assistentes de IA (opcional)", None, [
+     "Se você conectar o ChefLab a um assistente como Claude, ChatGPT ou Gemini (veja <a href=\"../connector/\">como funciona</a>), os pedidos passam por um servidor nosso (mcp-cheflab.duckdns.org). Ele recebe do assistente o que você pediu e lê ou grava as suas receitas, categorias, produtos e fichas técnicas no Firebase, com as mesmas permissões que você tem no app. Ele não guarda cópia das receitas.",
+     "O servidor guarda apenas os códigos de acesso da conexão (só a versão cifrada, ligada ao seu identificador do Firebase; o de uso vale 1 hora e o de renovação 30 dias, e são apagados quando vencem) e o nome e o endereço de retorno do assistente que se registrou.",
+     "Para corrigir falhas, o servidor registra cada etapa da autorização (data, assistente, endereço de retorno e tipo de navegador), nunca o conteúdo das receitas nem os códigos. Esses registros servem só para diagnóstico e não são compartilhados.",
+     "O que o assistente recebe segue a política de privacidade dele. Para encerrar a conexão, remova o ChefLab nos conectores do assistente; para apagar tudo, apague a conta em Configurações no app."]),
    ("Apagar os seus dados", "Desinstalar o app apaga tudo o que ele guardou. Você também pode apagar receitas, fotos e itens dentro do app.", None),
    ("Crianças", "O app não é direcionado a crianças.", None),
    ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None),
@@ -169,6 +175,56 @@ L = {
    ("Só apagar alguns dados", "Sem excluir a conta, você pode excluir ou parar de compartilhar um caderno (o dono) ou sair dele (quem participa). Isso apaga o caderno da nuvem ou remove você dele.", None),
    ("Sem acesso ao app", "Se você não consegue abrir o app, escreva para {mail} dizendo o e-mail da sua conta Google e pedindo a exclusão. Respondemos para confirmar.", None),
   ],
+  "nav_sup": "Suporte", "conn_link_h": "No seu assistente de IA", "conn_link_p": "Conecte o ChefLab ao Claude, ao ChatGPT ou ao Gemini e cuide das receitas pela conversa.", "conn_link": "Como conectar",
+  "conn_title": "Conector para assistentes de IA · ChefLab", "conn_h": "ChefLab no seu assistente", "conn_sub": "Seu caderno de receitas, agora na conversa.",
+  "conn_desc": "Conector do ChefLab para Claude, ChatGPT e Gemini: busque, crie e edite receitas e fichas técnicas na conversa.",
+  "conn": [
+   ("", "O conector do ChefLab deixa o Claude, o ChatGPT e o Gemini lerem e gravarem nos seus cadernos de receitas: o que você pede na conversa aparece no app, no celular, no tablet e no relógio.", None),
+   ("Antes de conectar", None, [
+     "Use o ChefLab no Android ou em <a href=\"https://cheflab.web.app\">cheflab.web.app</a> e entre com a sua conta Google (<b>Configurações › Conta</b>). O assistente só vê os cadernos guardados na nuvem: os seus, depois do login, e os que compartilharam com você. Receitas que estão só no aparelho não aparecem.",
+     "Endereço do conector: <code>https://mcp-cheflab.duckdns.org/mcp</code>"]),
+   ("Conectar", None, [
+     "No assistente, procure ChefLab na lista de conectores ou apps. Se ainda não estiver lá, adicione um conector personalizado com o endereço acima.",
+     "Na janela do ChefLab que abrir, toque em <b>Entrar com Google e autorizar</b>. Confira o nome do assistente e o site para onde você vai voltar.",
+     "Volte à conversa e peça, por exemplo: “quais receitas do meu caderno levam gengibre?”"]),
+   ("O que o assistente pode fazer", None, [
+     "<b>Ler:</b> cadernos, categorias, receitas completas, a sua lista de produtos e as fichas técnicas.",
+     "<b>Criar e alterar:</b> receitas, variações, sub-receitas, categorias, produtos e os parâmetros da ficha técnica (margem, preço, porções).",
+     "<b>Não pode:</b> excluir nada, ver ou enviar fotos, ver receitas que estão só no seu aparelho.",
+     "Em cadernos compartilhados ele respeita o seu papel: dono e editor gravam, leitor só lê. O que ele grava aparece para todos do caderno."]),
+   ("Exemplos de pedidos", None, [
+     "Salve esta receita de molho de tomate no caderno Básicos.",
+     "Monte a lista de ingredientes da lasanha para 12 pessoas.",
+     "Quanto custa uma porção do risoto de cogumelos e por quanto vender com margem de 70%?",
+     "Crie uma variação do Whisky Sour com reverse dry shake."]),
+   ("Ferramentas", "Leitura: <code>guide</code>, <code>list_notebooks</code>, <code>search_recipes</code>, <code>get_recipe</code>, <code>list_categories</code>, <code>list_products</code>, <code>get_ficha</code>, <code>expand_recipe_ingredients</code>. Escrita: <code>create_recipe</code>, <code>update_recipe</code>, <code>create_category</code>, <code>rename_category</code>, <code>upsert_product</code>, <code>set_ficha</code>.", None),
+   ("Desconectar", "Remova o ChefLab nos conectores do assistente. O acesso usa um código que vale 1 hora e uma renovação que vence em 30 dias. Para apagar a conta e os dados na nuvem, use Configurações no app.", None),
+   ("Privacidade e ajuda", "<a href=\"../privacy/\">Política de privacidade</a> · <a href=\"../terms/\">Termos de uso</a> · <a href=\"../support/\">Suporte</a>", None),
+  ],
+  "sup_title": "Suporte · ChefLab", "sup_h": "Suporte", "sup_sub": "ChefLab · Daily Solutions",
+  "sup": [
+   ("", "Escreva para {mail} com o assunto “ChefLab”. Se for sobre o conector, diga qual assistente você usa (Claude, ChatGPT ou Gemini), o que pediu e a mensagem de erro, se houver.", None),
+   ("Problemas comuns com o conector", None, [
+     "<b>“Este pedido venceu ou não existe”:</b> a janela de autorização vale 10 minutos. Volte ao assistente e conecte de novo.",
+     "<b>“É preciso uma conta Google”:</b> o conector só funciona com login Google. Entre com o Google no app e tente de novo.",
+     "<b>Minhas receitas não aparecem:</b> o assistente só vê cadernos guardados na nuvem. Entre com o Google no app (Configurações › Conta) e abra o app uma vez para sincronizar.",
+     "<b>“Permissão negada”:</b> você é leitor naquele caderno. Peça ao dono para mudar o seu papel para editor.",
+     "<b>O assistente gravou algo errado:</b> corrija no app. O conector nunca exclui receitas."]),
+   ("Como conectar", "Passo a passo e o que o assistente pode fazer: <a href=\"../connector/\">ChefLab no seu assistente</a>.", None),
+   ("Desconectar e apagar dados", "Remova o ChefLab nos conectores do assistente. Para apagar a conta e os dados na nuvem, use Configurações no app, veja <a href=\"../delete-account/\">Excluir conta e dados</a> ou escreva para o e-mail acima.", None),
+   ("Falha de segurança", "Se achar uma falha de segurança, escreva para o mesmo e-mail com o assunto “Segurança”. Por favor, não publique os detalhes antes da nossa resposta.", None),
+  ],
+  "terms_title": "Termos de uso · ChefLab", "terms_h": "Termos de uso", "terms_sub": "ChefLab · em vigor desde 24/12/2026",
+  "terms": [
+   ("", "Estes termos valem para o app ChefLab (Android, site e relógio) e para o conector do ChefLab para assistentes de IA. O ChefLab é oferecido pela Daily Solutions (Gomes Dias Moraes Ltda, CNPJ 59.437.478/0001-26, Curitiba/PR). Ao usar o app ou o conector, você concorda com estes termos e com a <a href=\"../privacy/\">política de privacidade</a>.", None),
+   ("Suas receitas são suas", "O conteúdo que você cria ou importa continua seu. Você nos autoriza apenas a guardar e sincronizar esse conteúdo para o app e o conector funcionarem, e a mostrá-lo às pessoas com quem você compartilhar um caderno.", None),
+   ("Conta e cadernos compartilhados", "O app funciona sem conta. Compartilhar cadernos, guardar na nuvem e usar o conector pedem login (o conector exige conta Google). Você cuida do acesso à sua conta. Quem tem papel de dono ou editor num caderno compartilhado pode alterar as receitas dele, inclusive por um assistente conectado.", None),
+   ("Conector para assistentes de IA", "Claude, ChatGPT, Gemini e outros assistentes são serviços de terceiros, com termos e políticas próprios. Quando você conecta um deles, ele lê e grava nos seus cadernos conforme o que você pede. Respostas de IA podem ter erros: confira quantidades, tempos, temperaturas, alergênicos, custos e preços antes de cozinhar, servir ou vender. Você pode desconectar a qualquer momento nas configurações do assistente.", None),
+   ("Uso aceitável", "Não use o ChefLab para violar a lei ou direitos de outras pessoas, para enviar conteúdo malicioso, nem para tentar acessar dados de outros usuários ou sobrecarregar o serviço. Podemos limitar ou suspender o acesso de quem fizer isso.", None),
+   ("Disponibilidade e responsabilidade", "Fazemos o possível para manter o app e o conector funcionando, mas eles podem ter falhas ou ficar fora do ar, e recursos podem mudar ou ser descontinuados. Na medida permitida pela lei, o ChefLab é oferecido como está, e não respondemos por perdas indiretas decorrentes do uso. Isso não afasta os direitos que a lei garante a você como consumidor.", None),
+   ("Encerramento", "Você pode parar de usar a qualquer momento e apagar a conta e os dados na nuvem em Configurações no app.", None),
+   ("Mudanças e lei aplicável", "Se estes termos mudarem, a nova versão aparece nesta página, com a data. Valem as leis do Brasil. Dúvidas: {mail}.", None),
+  ],
   "nf_title": "Página não encontrada", "nf_p": "Esse endereço não existe.", "nf_back": "Voltar ao início",
   "footer": "Gomes Dias Moraes Ltda · CNPJ 59.437.478/0001-26 · Curitiba/PR",
  },
@@ -213,10 +269,11 @@ L = {
   "priv_h": "Privacy first",
   "priv_p": "No ads and no tracking. Your recipes stay on your device; they only leave it if you choose to share a notebook, and an account is optional.",
   "priv_link": "Read the Privacy Policy",
-  "pol_title": "Privacy · ChefLab", "pol_h": "Privacy Policy", "pol_sub": "ChefLab · updated on 2026-12-09",
+  "pol_title": "Privacy · ChefLab", "pol_h": "Privacy Policy", "pol_sub": "ChefLab · updated on 2026-12-24",
   "pol": [
    ("", "ChefLab is a recipe notebook with timers, developed by Gabriel Dias Moraes (Daily Solutions). Contact: {mail}", None),
-   ("What the app does with your data", "ChefLab has no advertising, tracking or analytics, and does not sell or pass on your data. Your recipes, photos, shopping list and techniques stay <b>on your device</b> and you can use the whole app without creating an account. They only leave it if you <b>choose to share a notebook</b> (see below). We have no server of our own.", None),
+   ("What the app does with your data", "ChefLab has no advertising, tracking or usage analytics, and does not sell or pass on your data. Your recipes, photos, shopping list and techniques stay <b>on your device</b> and you can use the whole app without creating an account. They only leave it if you <b>choose to share a notebook</b>, sign in with Google or connect an AI assistant (see below).", None),
+   ("Crash logs", "When the app hits an error, it may send a short log to Firebase (Google Cloud): the error message, its code, the browser or device type and, if any, the anonymous session identifier. It is used only to fix bugs and never includes the content of your recipes.", None),
    ("Permissions and what they are for", None, [
      "<b>Camera and photos:</b> only when you choose to take or pick a photo of a dish. The photo stays on your device.",
      "<b>Notifications and exact alarms:</b> to tell you, at the right time, that a kitchen timer has finished, even with the screen off.",
@@ -229,6 +286,11 @@ L = {
      "<b>Notifications (push):</b> if you turn on alerts for shared notebooks, the app stores a notification token for your device, tied to the anonymous identifier, and uses Firebase (Google) messaging to deliver the alert. It is used only to tell you a shared notebook changed.",
      "<b>Stopping and deleting:</b> the owner can stop sharing or delete the notebook, which removes it from the cloud; participants can leave, and everyone keeps the copy on their own device. In Settings you can delete your account and its cloud data.",
      "<b>.cheflab file:</b> you can also export and send a file to someone. The recipient sees what you sent."]),
+   ("AI assistant connector (optional)", None, [
+     "If you connect ChefLab to an AI assistant such as Claude, ChatGPT or Gemini (see <a href=\"../connector/\">how it works</a>), requests go through our server (mcp-cheflab.duckdns.org). It receives what you asked from the assistant and reads or writes your recipes, categories, products and technical sheets in Firebase, with the same permissions you have in the app. It keeps no copy of your recipes.",
+     "The server only stores the connection tokens (hashed, tied to your Firebase identifier; access tokens last 1 hour and refresh tokens 30 days, and are deleted when they expire) and the name and redirect address of the assistant that registered.",
+     "To fix errors, the server logs each authorization step (date, assistant, redirect address and browser type), never recipe content or tokens. These logs are used only for troubleshooting and are not shared.",
+     "What the assistant receives is governed by its own privacy policy. To disconnect, remove ChefLab from the assistant's connectors; to delete everything, delete your account in Settings in the app."]),
    ("Deleting your data", "Uninstalling the app deletes everything it stored. You can also delete recipes, photos and items inside the app.", None),
    ("Children", "The app is not directed to children.", None),
    ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None),
@@ -317,6 +379,56 @@ L = {
    ("Deleting only some data", "Without deleting the account, you can delete or stop sharing a notebook (the owner) or leave it (a participant). That removes the notebook from the cloud or removes you from it.", None),
    ("Cannot open the app", "If you cannot open the app, write to {mail} with the email of your Google account and ask for deletion. We will reply to confirm.", None),
   ],
+  "nav_sup": "Support", "conn_link_h": "In your AI assistant", "conn_link_p": "Connect ChefLab to Claude, ChatGPT or Gemini and manage your recipes from the chat.", "conn_link": "How to connect",
+  "conn_title": "AI assistant connector · ChefLab", "conn_h": "ChefLab in your assistant", "conn_sub": "Your recipe notebook, right in the chat.",
+  "conn_desc": "ChefLab connector for Claude, ChatGPT and Gemini: search, create and edit recipes and technical sheets from the chat.",
+  "conn": [
+   ("", "The ChefLab connector lets Claude, ChatGPT and Gemini read and write your recipe notebooks: what you ask in the chat shows up in the app, on your phone, tablet and watch.", None),
+   ("Before you connect", None, [
+     "Use ChefLab on Android or at <a href=\"https://cheflab.web.app\">cheflab.web.app</a> and sign in with Google (<b>Settings › Account</b>). The assistant only sees notebooks stored in the cloud: yours after sign-in, and those shared with you. Recipes kept only on your device don't show up.",
+     "Connector URL: <code>https://mcp-cheflab.duckdns.org/mcp</code>"]),
+   ("Connect", None, [
+     "In your assistant, find ChefLab in the connectors or apps list. If it is not there yet, add a custom connector with the URL above.",
+     "In the ChefLab window that opens, tap <b>Entrar com Google e autorizar</b> (Sign in with Google and authorize). Check the assistant's name and the site you will return to.",
+     "Go back to the chat and ask, for example: “which recipes in my notebook use ginger?”"]),
+   ("What the assistant can do", None, [
+     "<b>Read:</b> notebooks, categories, full recipes, your product list and technical sheets.",
+     "<b>Create and change:</b> recipes, variations, sub-recipes, categories, products and technical-sheet settings (margin, price, portions).",
+     "<b>It cannot:</b> delete anything, see or send photos, or see recipes kept only on your device.",
+     "In shared notebooks it follows your role: owners and editors can write, viewers can only read. What it writes is visible to everyone in the notebook."]),
+   ("Example prompts", None, [
+     "Save this tomato sauce recipe in my Basics notebook.",
+     "Build the ingredient list for the lasagna for 12 people.",
+     "What does one portion of the mushroom risotto cost and what should I charge for a 70% margin?",
+     "Create a reverse dry shake variation of the Whisky Sour."]),
+   ("Tools", "Read: <code>guide</code>, <code>list_notebooks</code>, <code>search_recipes</code>, <code>get_recipe</code>, <code>list_categories</code>, <code>list_products</code>, <code>get_ficha</code>, <code>expand_recipe_ingredients</code>. Write: <code>create_recipe</code>, <code>update_recipe</code>, <code>create_category</code>, <code>rename_category</code>, <code>upsert_product</code>, <code>set_ficha</code>.", None),
+   ("Disconnect", "Remove ChefLab from your assistant's connectors. Access uses a token valid for 1 hour and a refresh token that expires in 30 days. To delete your account and cloud data, use Settings in the app.", None),
+   ("Privacy and help", "<a href=\"../privacy/\">Privacy policy</a> · <a href=\"../terms/\">Terms of use</a> · <a href=\"../support/\">Support</a>", None),
+  ],
+  "sup_title": "Support · ChefLab", "sup_h": "Support", "sup_sub": "ChefLab · Daily Solutions",
+  "sup": [
+   ("", "Email {mail} with “ChefLab” in the subject. For the connector, tell us which assistant you use (Claude, ChatGPT or Gemini), what you asked and any error message.", None),
+   ("Common connector problems", None, [
+     "<b>“Este pedido venceu ou não existe” (request expired):</b> the authorization window lasts 10 minutes. Go back to your assistant and connect again.",
+     "<b>“É preciso uma conta Google” (Google account required):</b> the connector only works with Google sign-in. Sign in with Google in the app and try again.",
+     "<b>My recipes don't show up:</b> the assistant only sees notebooks stored in the cloud. Sign in with Google in the app (Settings › Account) and open the app once to sync.",
+     "<b>“Permission denied”:</b> you are a viewer in that notebook. Ask the owner to make you an editor.",
+     "<b>The assistant saved something wrong:</b> fix it in the app. The connector never deletes recipes."]),
+   ("How to connect", "Step by step and what the assistant can do: <a href=\"../connector/\">ChefLab in your assistant</a>.", None),
+   ("Disconnect and delete data", "Remove ChefLab from your assistant's connectors. To delete your account and cloud data, use Settings in the app, see <a href=\"../delete-account/\">Delete account and data</a> or email us.", None),
+   ("Security issues", "If you find a security issue, email the same address with “Security” in the subject. Please don't publish details before we reply.", None),
+  ],
+  "terms_title": "Terms of use · ChefLab", "terms_h": "Terms of use", "terms_sub": "ChefLab · effective 2026-12-24",
+  "terms": [
+   ("", "These terms apply to the ChefLab app (Android, web and watch) and to the ChefLab connector for AI assistants. ChefLab is provided by Daily Solutions (Gomes Dias Moraes Ltda, CNPJ 59.437.478/0001-26, Curitiba, Brazil). By using the app or the connector you agree to these terms and to the <a href=\"../privacy/\">privacy policy</a>. If the Portuguese and English versions differ, the Portuguese version prevails.", None),
+   ("Your recipes are yours", "You keep the content you create or import. You only allow us to store and sync it so the app and the connector work, and to show it to people you share a notebook with.", None),
+   ("Account and shared notebooks", "The app works without an account. Sharing notebooks, cloud storage and the connector require sign-in (the connector requires a Google account). You are responsible for access to your account. Owners and editors of a shared notebook can change its recipes, including through a connected assistant.", None),
+   ("AI assistant connector", "Claude, ChatGPT, Gemini and other assistants are third-party services with their own terms and policies. When you connect one, it reads and writes your notebooks based on what you ask. AI answers can be wrong: check quantities, times, temperatures, allergens, costs and prices before cooking, serving or selling. You can disconnect at any time in the assistant's settings.", None),
+   ("Acceptable use", "Don't use ChefLab to break the law or others' rights, to send malicious content, or to try to access other users' data or overload the service. We may limit or suspend access for anyone who does.", None),
+   ("Availability and liability", "We do our best to keep the app and the connector running, but they may fail or be unavailable, and features may change or end. To the extent permitted by law, ChefLab is provided as is and we are not liable for indirect losses from its use. This does not limit your rights as a consumer under the law.", None),
+   ("Ending", "You can stop using ChefLab at any time and delete your account and cloud data in Settings in the app.", None),
+   ("Changes and governing law", "If these terms change, the new version appears on this page with its date. Brazilian law applies. Questions: {mail}.", None),
+  ],
   "nf_title": "Page not found", "nf_p": "That address does not exist.", "nf_back": "Back to home",
   "footer": "Gomes Dias Moraes Ltda · CNPJ 59.437.478/0001-26 · Curitiba, Brazil",
  },
@@ -337,10 +449,10 @@ def page(lang, slug, title, body, nav, desc=None, nofollow=False):
     names = {"chefLab": "ChefLab", "daily-notifications": "Daily Notifications", "daily-asset-finder": "Daily Asset Finder"}
     top = slug.split("/")[0]
     if slug in names: tgt, lab = "", t["back_all"]
-    elif slug.endswith("/privacy") and top in names: tgt, lab = top, names[top]
+    elif top in names and slug.split("/", 1)[-1] in ("privacy", "connector", "support", "terms"): tgt, lab = top, names[top]
     elif slug == "privacy": tgt, lab = "", t["back_home_nav"]
     else: tgt = None
-    back = "" if tgt is None else f'<div class="wrap back{" policy" if slug.endswith("privacy") else ""}"><a href="{href(lang, tgt)}"><span aria-hidden="true">←</span> {lab}</a></div>\n'
+    back = "" if tgt is None else f'<div class="wrap back{" policy" if "/" in slug or slug == "privacy" else ""}"><a href="{href(lang, tgt)}"><span aria-hidden="true">←</span> {lab}</a></div>\n'
     pt_url = BASE + L["pt"]["prefix"] + (slug + "/" if slug else "")
     en_url = BASE + L["en"]["prefix"] + (slug + "/" if slug else "")
     cur = lambda k: ' aria-current="page"' if nav == k else ""
@@ -454,6 +566,9 @@ def chef(lang):
   <h2>{t["shots_h"]}</h2>
   <div class="shotgal">{shots}</div>
 </div></section>
+<section class="block"><div class="wrap">
+  <h2>{t["conn_link_h"]}</h2><p>{t["conn_link_p"]}</p><p><a href="connector/">{t["conn_link"]}</a> · <a href="support/">{t["nav_sup"]}</a></p>
+</div></section>
 <section class="block alt"><div class="wrap two">
   <div><h2>{t["priv_h"]}</h2><p>{t["priv_p"]}</p><p><a href="privacy/">{t["priv_link"]}</a></p></div>
   <div class="watch" aria-hidden="true">{icon("lock")}</div>
@@ -470,6 +585,15 @@ def policy(lang, h, sub, sections, extra=""):
 
 def del_page(lang):
     t = L[lang]; return policy(lang, t["del_h"], t["del_sub"], t["del"])
+
+def conn_page(lang):
+    t = L[lang]; return policy(lang, t["conn_h"], t["conn_sub"], t["conn"])
+
+def sup_page(lang):
+    t = L[lang]; return policy(lang, t["sup_h"], t["sup_sub"], t["sup"])
+
+def terms_page(lang):
+    t = L[lang]; return policy(lang, t["terms_h"], t["terms_sub"], t["terms"])
 
 def chef_policy(lang):
     t = L[lang]; return policy(lang, t["pol_h"], t["pol_sub"], t["pol"])
@@ -560,7 +684,11 @@ if __name__ == "__main__":
         write(f"{pre}privacy/index.html", page(lang, "privacy", t["gpol"]["title"], general_policy(lang), "priv", desc=t["gpol"]["h"]))
         write(f"{pre}chefLab/privacy/index.html", page(lang, "chefLab/privacy", t["pol_title"], chef_policy(lang), "chef"))
         write(f"{pre}chefLab/delete-account/index.html", page(lang, "chefLab/delete-account", t["del_title"], del_page(lang), "chef"))
-        urls += [BASE + pre, BASE + pre + "chefLab/", BASE + pre + "chefLab/privacy/", BASE + pre + "chefLab/delete-account/", BASE + pre + "privacy/"]
+        write(f"{pre}chefLab/connector/index.html", page(lang, "chefLab/connector", t["conn_title"], conn_page(lang), "chef", desc=t["conn_desc"]))
+        write(f"{pre}chefLab/support/index.html", page(lang, "chefLab/support", t["sup_title"], sup_page(lang), "chef"))
+        write(f"{pre}chefLab/terms/index.html", page(lang, "chefLab/terms", t["terms_title"], terms_page(lang), "chef"))
+        urls += [BASE + pre, BASE + pre + "chefLab/", BASE + pre + "chefLab/privacy/", BASE + pre + "chefLab/delete-account/", BASE + pre + "privacy/",
+                 BASE + pre + "chefLab/connector/", BASE + pre + "chefLab/support/", BASE + pre + "chefLab/terms/"]
         for k, d in t["tools_pages"].items():
             sl = d["slug"]
             write(f"{pre}{sl}/index.html", page(lang, sl, d["title"], tool(lang, k), "", desc=d["lead"]))

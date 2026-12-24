@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI assistant connector · ChefLab</title>
+<meta name="description" content="ChefLab connector for Claude, ChatGPT and Gemini: search, create and edit recipes and technical sheets from the chat.">
+<meta property="og:title" content="AI assistant connector · ChefLab">
+<meta property="og:description" content="ChefLab connector for Claude, ChatGPT and Gemini: search, create and edit recipes and technical sheets from the chat.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../../assets/chef-favicon.svg?v=4" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://gabrieldiasmoraes.github.io/daily-solutions/chefLab/connector/">
+<link rel="alternate" hreflang="en" href="https://gabrieldiasmoraes.github.io/daily-solutions/en/chefLab/connector/">
+<link rel="alternate" hreflang="x-default" href="https://gabrieldiasmoraes.github.io/daily-solutions/chefLab/connector/">
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../../../en/"><img class="logo" src="../../../assets/logo.webp" width="28" height="28" alt=""><span>Daily Solutions</span></a>
+  <nav aria-label="Menu">
+    <a href="../../../en/">Home</a>
+    <a href="../../../en/chefLab/" aria-current="page">ChefLab</a>
+    <a href="../../../en/privacy/">Privacy</a>
+    <a class="lang" href="../../../chefLab/connector/" hreflang="pt-BR" lang="pt-BR">Ler em português</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap back policy"><a href="../../../en/chefLab/"><span aria-hidden="true">←</span> ChefLab</a></div>
+<section class="block policy"><div class="wrap"><h1>ChefLab in your assistant</h1><p class="lead">Your recipe notebook, right in the chat.</p>
+<p>The ChefLab connector lets Claude, ChatGPT and Gemini read and write your recipe notebooks: what you ask in the chat shows up in the app, on your phone, tablet and watch.</p>
+<h2>Before you connect</h2>
+<ul><li>Use ChefLab on Android or at <a href="https://cheflab.web.app">cheflab.web.app</a> and sign in with Google (<b>Settings › Account</b>). The assistant only sees notebooks stored in the cloud: yours after sign-in, and those shared with you. Recipes kept only on your device don't show up.</li><li>Connector URL: <code>https://mcp-cheflab.duckdns.org/mcp</code></li></ul>
+<h2>Connect</h2>
+<ul><li>In your assistant, find ChefLab in the connectors or apps list. If it is not there yet, add a custom connector with the URL above.</li><li>In the ChefLab window that opens, tap <b>Entrar com Google e autorizar</b> (Sign in with Google and authorize). Check the assistant's name and the site you will return to.</li><li>Go back to the chat and ask, for example: “which recipes in my notebook use ginger?”</li></ul>
+<h2>What the assistant can do</h2>
+<ul><li><b>Read:</b> notebooks, categories, full recipes, your product list and technical sheets.</li><li><b>Create and change:</b> recipes, variations, sub-recipes, categories, products and technical-sheet settings (margin, price, portions).</li><li><b>It cannot:</b> delete anything, see or send photos, or see recipes kept only on your device.</li><li>In shared notebooks it follows your role: owners and editors can write, viewers can only read. What it writes is visible to everyone in the notebook.</li></ul>
+<h2>Example prompts</h2>
+<ul><li>Save this tomato sauce recipe in my Basics notebook.</li><li>Build the ingredient list for the lasagna for 12 people.</li><li>What does one portion of the mushroom risotto cost and what should I charge for a 70% margin?</li><li>Create a reverse dry shake variation of the Whisky Sour.</li></ul>
+<h2>Tools</h2>
+<p>Read: <code>guide</code>, <code>list_notebooks</code>, <code>search_recipes</code>, <code>get_recipe</code>, <code>list_categories</code>, <code>list_products</code>, <code>get_ficha</code>, <code>expand_recipe_ingredients</code>. Write: <code>create_recipe</code>, <code>update_recipe</code>, <code>create_category</code>, <code>rename_category</code>, <code>upsert_product</code>, <code>set_ficha</code>.</p>
+<h2>Disconnect</h2>
+<p>Remove ChefLab from your assistant's connectors. Access uses a token valid for 1 hour and a refresh token that expires in 30 days. To delete your account and cloud data, use Settings in the app.</p>
+<h2>Privacy and help</h2>
+<p><a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms of use</a> · <a href="../support/">Support</a></p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Daily Solutions · Gomes Dias Moraes Ltda · CNPJ 59.437.478/0001-26 · Curitiba, Brazil</span>
+  <a href="mailto:contact.dailysolutions@gmail.com">contact.dailysolutions@gmail.com</a>
+</div></footer>
+</body>
+</html>
