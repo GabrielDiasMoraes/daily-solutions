@@ -184,7 +184,8 @@ L = {
      "Use o ChefLab no Android ou em <a href=\"https://cheflab.web.app\">cheflab.web.app</a> e entre com a sua conta Google (<b>Configurações › Conta</b>). O assistente só vê os cadernos guardados na nuvem: os seus, depois do login, e os que compartilharam com você. Receitas que estão só no aparelho não aparecem.",
      "Endereço do conector: <code>https://mcp-cheflab.duckdns.org/mcp</code>"]),
    ("Conectar", None, [
-     "No assistente, procure ChefLab na lista de conectores ou apps. Se ainda não estiver lá, adicione um conector personalizado com o endereço acima.",
+     "<b>Claude:</b> abra <a href=\"https://claude.ai/directory/connectors/cheflab\">ChefLab no diretório do Claude</a> e toque em <b>Conectar</b>, ou procure ChefLab em <b>Configurações › Conectores › Procurar conectores</b>.",
+     "<b>Outros assistentes:</b> procure ChefLab na lista de conectores ou apps. Se ainda não estiver lá, adicione um conector personalizado com o endereço acima.",
      "Na janela do ChefLab que abrir, toque em <b>Entrar com Google e autorizar</b>. Confira o nome do assistente e o site para onde você vai voltar.",
      "Volte à conversa e peça, por exemplo: “quais receitas do meu caderno levam gengibre?”"]),
    ("O que o assistente pode fazer", None, [
@@ -388,7 +389,8 @@ L = {
      "Use ChefLab on Android or at <a href=\"https://cheflab.web.app\">cheflab.web.app</a> and sign in with Google (<b>Settings › Account</b>). The assistant only sees notebooks stored in the cloud: yours after sign-in, and those shared with you. Recipes kept only on your device don't show up.",
      "Connector URL: <code>https://mcp-cheflab.duckdns.org/mcp</code>"]),
    ("Connect", None, [
-     "In your assistant, find ChefLab in the connectors or apps list. If it is not there yet, add a custom connector with the URL above.",
+     "<b>Claude:</b> open <a href=\"https://claude.ai/directory/connectors/cheflab\">ChefLab in the Claude directory</a> and tap <b>Connect</b>, or search for ChefLab in <b>Settings › Connectors › Browse connectors</b>.",
+     "<b>Other assistants:</b> find ChefLab in the connectors or apps list. If it is not there yet, add a custom connector with the URL above.",
      "In the ChefLab window that opens, tap <b>Entrar com Google e autorizar</b> (Sign in with Google and authorize). Check the assistant's name and the site you will return to.",
      "Go back to the chat and ask, for example: “which recipes in my notebook use ginger?”"]),
    ("What the assistant can do", None, [
