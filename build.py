@@ -3,7 +3,7 @@
 O HTML gerado é versionado: o GitHub Pages só serve os arquivos."""
 import os, shutil, urllib.parse
 
-BASE = "https://gabrieldiasmoraes.github.io/daily-solutions/"
+BASE = "https://dailysolutions.dev.br/"
 EMAIL = "contact.dailysolutions@gmail.com"
 WEB = "https://cheflab.web.app"
 STORE = None  # endereço da Google Play quando o app for publicado
