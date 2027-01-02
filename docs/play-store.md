@@ -1,6 +1,6 @@
 # Ficha do Google Play (rascunho)
 
-Pacote: `br.dev.dailysolutions.gattacker`. Nome provisório: **Slimegeration**.
+Pacote: `br.dev.dailysolutions.gattacker`. Nome: **SlimeGeration**.
 Contato: contact.dailysolutions@gmail.com
 Política de privacidade (só depois do merge na main): https://dailysolutions.dev.br/gattacker/privacy/
 
@@ -8,7 +8,7 @@ Política de privacidade (só depois do merge na main): https://dailysolutions.d
 
 ### Título (até 30)
 
-Slimegeration
+SlimeGeration
 
 ### Descrição curta (até 80)
 
@@ -18,7 +18,7 @@ Crie gerações de slimes e atravesse vilas cheias de torres. Grátis, sem ads.
 
 Você não controla as torres: controla a evolução da tropa.
 
-Em Slimegeration, uma tropa de slimes tenta atravessar vilas defendidas. No fim de cada geração você escolhe quem passa os genes adiante e uma carta de mutação, e os filhotes nascem dos sobreviventes. Um algoritmo genético faz o resto.
+Em SlimeGeration, uma tropa de slimes tenta atravessar vilas defendidas. No fim de cada geração você escolhe quem passa os genes adiante e uma carta de mutação, e os filhotes nascem dos sobreviventes. Um algoritmo genético faz o resto.
 
 O QUE TEM
 • Roguelite com três regiões e mapa de caminhos: vilas, elites, encontros, Laboratório, ninho e chefes.
@@ -35,7 +35,7 @@ Grátis, sem anúncios e sem conta. Funciona sem internet, em pé ou deitado.
 
 ### Title (max 30)
 
-Slimegeration
+SlimeGeration
 
 ### Short description (max 80)
 
@@ -45,7 +45,7 @@ Breed generations of slimes and cross villages full of towers. Free, no ads.
 
 You don't control the towers: you control how your troop evolves.
 
-In Slimegeration, a troop of slimes tries to cross defended villages. At the end of each generation you choose who passes on their genes and pick a mutation card, and the offspring are born from the survivors. A genetic algorithm does the rest.
+In SlimeGeration, a troop of slimes tries to cross defended villages. At the end of each generation you choose who passes on their genes and pick a mutation card, and the offspring are born from the survivors. A genetic algorithm does the rest.
 
 FEATURES
 • A roguelite with three regions and a path map: villages, elites, encounters, Lab, nest and bosses.

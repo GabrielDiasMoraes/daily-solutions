@@ -7,7 +7,7 @@ BASE = "https://gabrieldiasmoraes.github.io/daily-solutions/"
 EMAIL = "contact.dailysolutions@gmail.com"
 WEB = "https://cheflab.web.app"
 STORE = None  # endereço da Google Play quando o app for publicado
-GAME = "Slimegeration"  # nome provisório do jogo: troque só aqui
+GAME = "SlimeGeration"  # nome do jogo: troque só aqui
 GAME_SLUG = "gattacker"  # endereço das páginas (id do pacote); não muda com o nome, porque vai para a Play
 GAME_STORE = None  # endereço do jogo na Google Play quando for publicado
 
