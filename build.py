@@ -7,6 +7,9 @@ BASE = "https://gabrieldiasmoraes.github.io/daily-solutions/"
 EMAIL = "contact.dailysolutions@gmail.com"
 WEB = "https://cheflab.web.app"
 STORE = None  # endereço da Google Play quando o app for publicado
+GAME = "Slimegeration"  # nome provisório do jogo: troque só aqui
+GAME_SLUG = "gattacker"  # endereço das páginas (id do pacote); não muda com o nome, porque vai para a Play
+GAME_STORE = None  # endereço do jogo na Google Play quando for publicado
 
 # ícones simples (24x24, traço) para os recursos do ChefLab
 ICONS = {
@@ -26,12 +29,12 @@ def icon(n): return f'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="c
 L = {
  "pt": {
   "lang": "pt-BR", "name": "Português", "other": "en", "prefix": "",
-  "nav": {"home": "Início", "chef": "ChefLab", "priv": "Privacidade"},
+  "nav": {"home": "Início", "chef": "ChefLab", "game": GAME, "priv": "Privacidade"},
   "skip": "Ir para o conteúdo", "switch": "Read in English",
-  "meta_desc": "Daily Solutions: apps e ferramentas feitos por Gabriel Dias Moraes. ChefLab, Daily Notifications e Daily Asset Finder.",
+  "meta_desc": "Daily Solutions: apps e ferramentas feitos por Gabriel Dias Moraes. ChefLab, " + GAME + ", Daily Notifications e Daily Asset Finder.",
   "home_title": "Daily Solutions",
   "hero_h": "Apps e ferramentas que facilitam o dia a dia.",
-  "hero_p": "Feitos por Gabriel Dias Moraes: um caderno de receitas para a cozinha e editores para quem desenvolve em Unity.",
+  "hero_p": "Feitos por Gabriel Dias Moraes: um caderno de receitas para a cozinha, um jogo de slimes e editores para quem desenvolve em Unity.",
   "apps": "Apps", "tools": "Ferramentas para Unity",
   "chef_card": "Caderno de receitas com etapas, timers, fotos, variações e lista de compras. Funciona sem internet e tem app para o relógio.",
   "more": "Saiba mais", "privacy": "Privacidade", "info": "Mais informações", "assetstore": "Ver todos na Unity Asset Store", "assetpkg": "Ver na Unity Asset Store", "shots_tool": "Veja no editor",
@@ -84,6 +87,33 @@ L = {
      "<b>Arquivo <code>.cheflab</code>:</b> você também pode exportar e enviar um arquivo a outra pessoa. Quem recebe vê o que você enviou."]),
    ("Apagar os seus dados", "Desinstalar o app apaga tudo o que ele guardou. Você também pode apagar receitas, fotos e itens dentro do app.", None),
    ("Crianças", "O app não é direcionado a crianças.", None),
+   ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None),
+  ],
+
+  "game_card": "Roguelite em que você cria gerações de slimes que tentam atravessar vilas cheias de torres e defensores. Grátis e sem anúncios.",
+  "game_title": f"{GAME} · Daily Solutions",
+  "game_lead": "Você não controla as torres: controla a evolução da tropa. Crie gerações de slimes, escolha quem passa os genes adiante e atravesse vilas defendidas. Grátis e sem anúncios.",
+  "game_feats": [
+    ("layers", "Evolução de verdade", "Um algoritmo genético: a cada geração você escolhe o critério de seleção, e os filhotes nascem dos sobreviventes."),
+    ("tag", "Mutações e itens", "Uma carta de mutação por geração, além de itens para cada classe."),
+    ("share", "Classes e fusões", "A classe é um gene. Há fusões de classes e receitas escondidas."),
+    ("screen", "Roguelite", "Três regiões com mapa de caminhos, vilas geradas a cada run, elites, encontros e chefes. Runs normais ou rápidas."),
+    ("lock", "Vilas que se defendem", "Torres de vários tipos, defensores e uma vila que se adapta à sua tropa."),
+    ("book", "Entre uma run e outra", "DNA, Laboratório, bestiário, fundadores, desafios, níveis de alerta e modo sem fim."),
+    ("camera", "Conheça a tropa", "Ficha de cada slime, notas, regras de cor e diário da run."),
+    ("watch", "Offline, no celular e no tablet", "Não precisa de internet. Jogue em pé ou deitado."),
+  ],
+  "game_shot_alts": ["Slimes atravessando uma vila com canhões", "Fim da geração: escolha de mutação e de quem passa os genes", "Mapa da região com as próximas paradas"],
+  "game_priv_p": "Sem anúncios, sem conta e sem rastreamento. O jogo não se conecta à internet e o progresso é salvo no seu aparelho.",
+  "game_pol_title": f"Privacidade · {GAME}", "game_pol_sub": f"{GAME} · atualizada em 02/01/2027",
+  "game_pol": [
+   ("", f"{GAME} é um jogo para Android em que você cria gerações de slimes, desenvolvido por Gabriel Dias Moraes (Daily Solutions). Contato: {{mail}}", None),
+   ("O que o jogo faz com os seus dados", "O jogo <b>não coleta, não envia e não compartilha</b> dados pessoais. Não tem conta, anúncios, compras, rastreamento nem ferramentas de análise, e não pede permissão de acesso à internet.", None),
+   ("O que fica salvo no aparelho", "As configurações, o progresso (DNA, melhorias, bestiário, fundadores e desafios) e a run em andamento ficam em arquivos na área privada do app, no seu aparelho.", None),
+   ("Permissões", None, ["<b>Vibração:</b> para vibrar nos toques e prêmios. Dá para desligar nas configurações do jogo."]),
+   ("Backup e diagnósticos do Android", "Se o backup do Android estiver ligado, o sistema pode copiar os arquivos do jogo para a sua conta Google ou para um aparelho novo. Essa cópia é controlada por você e pelo Google; nós não temos acesso a ela. Conforme os ajustes do seu aparelho, o Android e a Google Play também podem enviar relatórios de falhas e de desempenho, que o Google pode mostrar ao desenvolvedor.", None),
+   ("Apagar os seus dados", "Desinstalar o jogo ou limpar os dados dele nos ajustes do Android apaga os arquivos do aparelho. Se houver uma cópia no backup do Google, ela pode ser restaurada numa nova instalação; apague-a nos ajustes de backup da sua conta.", None),
+   ("Crianças", "O jogo não é direcionado a crianças.", None),
    ("Mudanças", "Se esta política mudar, a nova versão aparece nesta página, com a data de atualização.", None),
   ],
 
@@ -175,12 +205,12 @@ L = {
  },
  "en": {
   "lang": "en", "name": "English", "other": "pt", "prefix": "en/",
-  "nav": {"home": "Home", "chef": "ChefLab", "priv": "Privacy"},
+  "nav": {"home": "Home", "chef": "ChefLab", "game": GAME, "priv": "Privacy"},
   "skip": "Skip to content", "switch": "Ler em português",
-  "meta_desc": "Daily Solutions: apps and tools by Gabriel Dias Moraes. ChefLab, Daily Notifications and Daily Asset Finder.",
+  "meta_desc": "Daily Solutions: apps and tools by Gabriel Dias Moraes. ChefLab, " + GAME + ", Daily Notifications and Daily Asset Finder.",
   "home_title": "Daily Solutions",
   "hero_h": "Apps and tools that make everyday work easier.",
-  "hero_p": "Made by Gabriel Dias Moraes: a recipe notebook for the kitchen and editors for Unity developers.",
+  "hero_p": "Made by Gabriel Dias Moraes: a recipe notebook for the kitchen, a slime game and editors for Unity developers.",
   "apps": "Apps", "tools": "Unity tools",
   "chef_card": "A recipe notebook with steps, timers, photos, variations and a shopping list. Works offline and has a watch app.",
   "more": "Learn more", "privacy": "Privacy", "info": "More information", "assetstore": "See everything on the Unity Asset Store", "assetpkg": "See it on the Unity Asset Store", "shots_tool": "See it in the editor",
@@ -233,6 +263,33 @@ L = {
      "<b>.cheflab file:</b> you can also export and send a file to someone. The recipient sees what you sent."]),
    ("Deleting your data", "Uninstalling the app deletes everything it stored. You can also delete recipes, photos and items inside the app.", None),
    ("Children", "The app is not directed to children.", None),
+   ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None),
+  ],
+
+  "game_card": "A roguelite where you breed generations of slimes that try to cross villages full of towers and defenders. Free, no ads.",
+  "game_title": f"{GAME} · Daily Solutions",
+  "game_lead": "You don't control the towers: you control how your troop evolves. Breed generations of slimes, choose who passes on their genes and cross defended villages. Free, no ads.",
+  "game_feats": [
+    ("layers", "Real evolution", "A genetic algorithm: each generation you pick the selection criterion, and the offspring are born from the survivors."),
+    ("tag", "Mutations and items", "One mutation card per generation, plus items for each class."),
+    ("share", "Classes and fusions", "Class is a gene. There are class fusions and hidden recipes."),
+    ("screen", "Roguelite", "Three regions with a path map, villages generated for each run, elites, encounters and bosses. Normal or quick runs."),
+    ("lock", "Villages that fight back", "Several kinds of towers, defenders and a village that adapts to your troop."),
+    ("book", "Between runs", "DNA, Lab, bestiary, founders, challenges, alert levels and endless mode."),
+    ("camera", "Know your troop", "A sheet for every slime, grades, color rules and a run diary."),
+    ("watch", "Offline, on phone and tablet", "No internet needed. Play in portrait or landscape. The game is currently in Portuguese only."),
+  ],
+  "game_shot_alts": ["Slimes crossing a village with cannons", "End of a generation: picking a mutation and who passes on genes", "Region map with the next stops"],
+  "game_priv_p": "No ads, no account and no tracking. The game does not connect to the internet and your progress is saved on your device.",
+  "game_pol_title": f"Privacy · {GAME}", "game_pol_sub": f"{GAME} · updated on 2027-01-02",
+  "game_pol": [
+   ("", f"{GAME} is an Android game where you breed generations of slimes, developed by Gabriel Dias Moraes (Daily Solutions). Contact: {{mail}}", None),
+   ("What the game does with your data", "The game <b>does not collect, send or share</b> personal data. It has no account, advertising, purchases, tracking or analytics, and does not request permission to access the internet.", None),
+   ("What is saved on your device", "Settings, progress (DNA, upgrades, bestiary, founders and challenges) and the run in progress are kept in files in the app's private storage, on your device.", None),
+   ("Permissions", None, ["<b>Vibration:</b> to vibrate on taps and rewards. You can turn it off in the game settings."]),
+   ("Android backup and diagnostics", "If Android backup is on, the system may copy the game's files to your Google account or to a new device. That copy is controlled by you and Google; we have no access to it. Depending on your device settings, Android and Google Play may also send crash and performance reports, which Google may show to the developer.", None),
+   ("Deleting your data", "Uninstalling the game or clearing its data in Android settings deletes the files on the device. If there is a copy in Google backup, it may be restored on a new install; delete it in your account's backup settings.", None),
+   ("Children", "The game is not directed to children.", None),
    ("Changes", "If this policy changes, the new version will appear on this page with the update date.", None),
   ],
 
@@ -326,7 +383,7 @@ L = {
 
 CHEF_ICON = '<svg class="app-ico" viewBox="0 0 64 64" role="img" aria-label="ChefLab"><rect width="64" height="64" rx="14" fill="#C84B28"/><path d="M20 30a8 8 0 0 1 2-15 10 10 0 0 1 20 0 8 8 0 0 1 2 15v14a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" fill="#fff"/><path d="M26 34v10m6-10v10m6-10v10" stroke="#C84B28" stroke-width="3" stroke-linecap="round"/></svg>'
 
-FAV = {"daily-notifications": "dn/favicon.png", "daily-asset-finder": "daf/favicon.png", "chefLab": "chef-favicon.svg"}
+FAV = {"daily-notifications": "dn/favicon.png", "daily-asset-finder": "daf/favicon.png", "chefLab": "chef-favicon.svg", GAME_SLUG: "gattacker/favicon.png"}
 
 def page(lang, slug, title, body, nav, desc=None, nofollow=False):
     t = L[lang]; o = L[t["other"]]
@@ -336,7 +393,7 @@ def page(lang, slug, title, body, nav, desc=None, nofollow=False):
     fav_type = "image/svg+xml" if fav.endswith(".svg") else "image/png"
     def href(l, s): return root + L[l]["prefix"] + (s + "/" if s else "")
     # botão de voltar: projeto -> início; política de um projeto -> página do projeto; política geral -> início
-    names = {"chefLab": "ChefLab", "daily-notifications": "Daily Notifications", "daily-asset-finder": "Daily Asset Finder"}
+    names = {"chefLab": "ChefLab", "daily-notifications": "Daily Notifications", "daily-asset-finder": "Daily Asset Finder", GAME_SLUG: GAME}
     top = slug.split("/")[0]
     if slug in names: tgt, lab = "", t["back_all"]
     elif slug.endswith("/privacy") and top in names: tgt, lab = top, names[top]
@@ -369,6 +426,7 @@ def page(lang, slug, title, body, nav, desc=None, nofollow=False):
   <nav aria-label="Menu">
     <a href="{href(lang, "")}"{cur("home")}>{t["nav"]["home"]}</a>
     <a href="{href(lang, "chefLab")}"{cur("chef")}>{t["nav"]["chef"]}</a>
+    <a href="{href(lang, GAME_SLUG)}"{cur("game")}>{t["nav"]["game"]}</a>
     <a href="{href(lang, "privacy")}"{cur("priv")}>{t["nav"]["priv"]}</a>
     <a class="lang" href="{href(t["other"], slug)}" hreflang="{o["lang"]}" lang="{o["lang"]}">{t["switch"]}</a>
   </nav>
@@ -403,6 +461,15 @@ def home(lang):
         <h3>ChefLab</h3>
         <p>{t["chef_card"]}</p>
         <div class="links"><a href="{chef}">{t["more"]}</a><a href="{priv}">{t["privacy"]}</a></div>
+      </div>
+    </article>
+    <article class="card app">
+      <img class="app-ico" src="{"../" if lang == "en" else ""}assets/gattacker/icon.webp" width="64" height="64" alt="">
+      <div class="stack">
+        <span class="tag">Android</span>
+        <h3>{GAME}</h3>
+        <p>{t["game_card"]}</p>
+        <div class="links"><a href="{GAME_SLUG}/">{t["more"]}</a><a href="{GAME_SLUG}/privacy/">{t["privacy"]}</a></div>
       </div>
     </article>
   </div>
@@ -460,6 +527,34 @@ def chef(lang):
   <div><h2>{t["priv_h"]}</h2><p>{t["priv_p"]}</p><p><a href="privacy/">{t["priv_link"]}</a></p></div>
   <div class="watch" aria-hidden="true">{icon("lock")}</div>
 </div></section>'''
+
+def game(lang):
+    t = L[lang]
+    base = "../" * (2 if lang == "en" else 1) + "assets/gattacker/"
+    feats = "".join(f'<li class="feat">{icon(i)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, h, p in t["game_feats"])
+    shots = "".join(f'<img src="{base}shot-{i}.webp" width="480" height="270" loading="lazy" alt="{a}">' for i, a in enumerate(t["game_shot_alts"], 1))
+    play = f'<a class="btn" href="{GAME_STORE}">{t["play"]}</a>' if GAME_STORE else f'<span class="btn off" aria-disabled="true">{t["soon"]}</span>'
+    return f'''<section class="hero app-hero"><div class="wrap">
+  <img class="app-ico" src="{base}icon.webp" width="84" height="84" alt="">
+  <h1>{GAME}</h1>
+  <p class="lead">{t["game_lead"]}</p>
+  <div class="cta">{play}<span class="tag">Android</span></div>
+</div></section>
+<section class="block"><div class="wrap">
+  <h2>{t["feat_h"]}</h2>
+  <ul class="feats">{feats}</ul>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <h2>{t["shots_h"]}</h2>
+  <div class="shotgal"><div class="shotrow">{shots}</div></div>
+</div></section>
+<section class="block"><div class="wrap two">
+  <div><h2>{t["priv_h"]}</h2><p>{t["game_priv_p"]}</p><p><a href="privacy/">{t["priv_link"]}</a></p></div>
+  <div class="watch" aria-hidden="true">{icon("lock")}</div>
+</div></section>'''
+
+def game_policy(lang):
+    t = L[lang]; return policy(lang, t["pol_h"], t["game_pol_sub"], t["game_pol"])
 
 def policy(lang, h, sub, sections, extra=""):
     out = [f'<section class="block policy"><div class="wrap"><h1>{h}</h1><p class="lead">{sub}</p>']
@@ -553,7 +648,7 @@ def write(path, text):
     open(path, "w", encoding="utf-8").write(text)
 
 if __name__ == "__main__":
-    for d in ("chefLab", "privacy", "daily-notifications", "daily-asset-finder", "en"): shutil.rmtree(d, ignore_errors=True)
+    for d in ("chefLab", "privacy", "daily-notifications", "daily-asset-finder", GAME_SLUG, "en"): shutil.rmtree(d, ignore_errors=True)
     urls = []
     for lang in ("pt", "en"):
         t = L[lang]; pre = t["prefix"]
@@ -563,6 +658,9 @@ if __name__ == "__main__":
         write(f"{pre}chefLab/privacy/index.html", page(lang, "chefLab/privacy", t["pol_title"], chef_policy(lang), "chef"))
         write(f"{pre}chefLab/delete-account/index.html", page(lang, "chefLab/delete-account", t["del_title"], del_page(lang), "chef"))
         urls += [BASE + pre, BASE + pre + "chefLab/", BASE + pre + "chefLab/privacy/", BASE + pre + "chefLab/delete-account/", BASE + pre + "privacy/"]
+        write(f"{pre}{GAME_SLUG}/index.html", page(lang, GAME_SLUG, t["game_title"], game(lang), "game", desc=t["game_lead"]))
+        write(f"{pre}{GAME_SLUG}/privacy/index.html", page(lang, GAME_SLUG + "/privacy", t["game_pol_title"], game_policy(lang), "game"))
+        urls += [BASE + pre + GAME_SLUG + "/", BASE + pre + GAME_SLUG + "/privacy/"]
         for k, d in t["tools_pages"].items():
             sl = d["slug"]
             write(f"{pre}{sl}/index.html", page(lang, sl, d["title"], tool(lang, k), "", desc=d["lead"]))
