@@ -65,10 +65,11 @@ L = {
   "priv_h": "Privacidade em primeiro lugar",
   "priv_p": "Sem anúncios e sem rastreamento. As suas receitas ficam no seu aparelho; só saem dele se você escolher compartilhar um caderno, e a conta é opcional.",
   "priv_link": "Ler a Política de Privacidade",
-  "pol_title": "Privacidade · ChefLab", "pol_h": "Política de Privacidade", "pol_sub": "ChefLab · atualizada em 09/12/2026",
+  "pol_title": "Privacidade · ChefLab", "pol_h": "Política de Privacidade", "pol_sub": "ChefLab · atualizada em 11/12/2026",
   "pol": [
    ("", "O ChefLab é um caderno de receitas com timers, desenvolvido por Gabriel Dias Moraes (Daily Solutions). Contato: {mail}", None),
-   ("O que o app faz com os seus dados", "O ChefLab não tem anúncios, rastreamento nem ferramentas de análise, e não vende nem repassa os seus dados. As suas receitas, fotos, lista de compras e técnicas ficam <b>no seu aparelho</b> e você pode usar o app inteiro sem criar conta. Só saem dele se você <b>escolher compartilhar um caderno</b> (veja abaixo). Não temos servidor próprio.", None),
+   ("O que o app faz com os seus dados", "O ChefLab não tem anúncios, rastreamento nem ferramentas de análise de uso, e não vende nem repassa os seus dados. As suas receitas, fotos, lista de compras e técnicas ficam <b>no seu aparelho</b> e você pode usar o app inteiro sem criar conta. Só saem dele se você <b>escolher compartilhar um caderno</b> (veja abaixo). Não temos servidor próprio.", None),
+   ("Registros de falhas", "Quando o app tem um erro, ele pode enviar um registro curto ao Firebase (Google Cloud): a mensagem de erro, o código, o tipo de navegador ou aparelho e, se houver, o identificador anônimo da sessão. Serve só para corrigir defeitos; não inclui o conteúdo das suas receitas.", None),
    ("Permissões e para que servem", None, [
      "<b>Câmera e fotos:</b> só quando você escolhe fotografar um prato ou escolher uma foto. A foto fica no seu aparelho.",
      "<b>Notificações e alarmes exatos:</b> para avisar, na hora certa, que um timer de cozinha terminou, mesmo com a tela apagada.",
@@ -213,10 +214,11 @@ L = {
   "priv_h": "Privacy first",
   "priv_p": "No ads and no tracking. Your recipes stay on your device; they only leave it if you choose to share a notebook, and an account is optional.",
   "priv_link": "Read the Privacy Policy",
-  "pol_title": "Privacy · ChefLab", "pol_h": "Privacy Policy", "pol_sub": "ChefLab · updated on 2026-12-09",
+  "pol_title": "Privacy · ChefLab", "pol_h": "Privacy Policy", "pol_sub": "ChefLab · updated on 2026-12-11",
   "pol": [
    ("", "ChefLab is a recipe notebook with timers, developed by Gabriel Dias Moraes (Daily Solutions). Contact: {mail}", None),
-   ("What the app does with your data", "ChefLab has no advertising, tracking or analytics, and does not sell or pass on your data. Your recipes, photos, shopping list and techniques stay <b>on your device</b> and you can use the whole app without creating an account. They only leave it if you <b>choose to share a notebook</b> (see below). We have no server of our own.", None),
+   ("What the app does with your data", "ChefLab has no advertising, tracking or usage analytics, and does not sell or pass on your data. Your recipes, photos, shopping list and techniques stay <b>on your device</b> and you can use the whole app without creating an account. They only leave it if you <b>choose to share a notebook</b> (see below). We have no server of our own.", None),
+   ("Crash logs", "When the app hits an error, it may send a short log to Firebase (Google Cloud): the error message, its code, the browser or device type and, if any, the anonymous session identifier. It is used only to fix bugs and never includes the content of your recipes.", None),
    ("Permissions and what they are for", None, [
      "<b>Camera and photos:</b> only when you choose to take or pick a photo of a dish. The photo stays on your device.",
      "<b>Notifications and exact alarms:</b> to tell you, at the right time, that a kitchen timer has finished, even with the screen off.",
