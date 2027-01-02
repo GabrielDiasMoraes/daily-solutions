@@ -1,8 +1,8 @@
 # Ficha do Google Play (rascunho)
 
-Pacote: `br.dev.dailysolutions.gattacker`. Nome: **SlimeGeration**.
+Pacote: `br.dev.dailysolutions.slimegeration`. Nome: **SlimeGeration**.
 Contato: contact.dailysolutions@gmail.com
-Política de privacidade (só depois do merge na main): https://dailysolutions.dev.br/gattacker/privacy/
+Política de privacidade (só depois do merge na main): https://dailysolutions.dev.br/slimegeration/privacy/
 
 ## Português (pt-BR)
 

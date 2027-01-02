@@ -8,7 +8,7 @@ EMAIL = "contact.dailysolutions@gmail.com"
 WEB = "https://cheflab.web.app"
 STORE = None  # endereço da Google Play quando o app for publicado
 GAME = "SlimeGeration"  # nome do jogo: troque só aqui
-GAME_SLUG = "gattacker"  # endereço das páginas (id do pacote); não muda com o nome, porque vai para a Play
+GAME_SLUG = "slimegeration"  # endereço das páginas (id do pacote); não mudar: o link vai para a Play
 GAME_STORE = None  # endereço do jogo na Google Play quando for publicado
 
 # ícones simples (24x24, traço) para os recursos do ChefLab
@@ -383,7 +383,7 @@ L = {
 
 CHEF_ICON = '<svg class="app-ico" viewBox="0 0 64 64" role="img" aria-label="ChefLab"><rect width="64" height="64" rx="14" fill="#C84B28"/><path d="M20 30a8 8 0 0 1 2-15 10 10 0 0 1 20 0 8 8 0 0 1 2 15v14a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" fill="#fff"/><path d="M26 34v10m6-10v10m6-10v10" stroke="#C84B28" stroke-width="3" stroke-linecap="round"/></svg>'
 
-FAV = {"daily-notifications": "dn/favicon.png", "daily-asset-finder": "daf/favicon.png", "chefLab": "chef-favicon.svg", GAME_SLUG: "gattacker/favicon.png"}
+FAV = {"daily-notifications": "dn/favicon.png", "daily-asset-finder": "daf/favicon.png", "chefLab": "chef-favicon.svg", GAME_SLUG: "slimegeration/favicon.png"}
 
 def page(lang, slug, title, body, nav, desc=None, nofollow=False):
     t = L[lang]; o = L[t["other"]]
@@ -464,7 +464,7 @@ def home(lang):
       </div>
     </article>
     <article class="card app">
-      <img class="app-ico" src="{"../" if lang == "en" else ""}assets/gattacker/icon.webp" width="64" height="64" alt="">
+      <img class="app-ico" src="{"../" if lang == "en" else ""}assets/slimegeration/icon.webp" width="64" height="64" alt="">
       <div class="stack">
         <span class="tag">Android</span>
         <h3>{GAME}</h3>
@@ -530,7 +530,7 @@ def chef(lang):
 
 def game(lang):
     t = L[lang]
-    base = "../" * (2 if lang == "en" else 1) + "assets/gattacker/"
+    base = "../" * (2 if lang == "en" else 1) + "assets/slimegeration/"
     feats = "".join(f'<li class="feat">{icon(i)}<div><h3>{h}</h3><p>{p}</p></div></li>' for i, h, p in t["game_feats"])
     shots = "".join(f'<img src="{base}shot-{i}.webp" width="480" height="270" loading="lazy" alt="{a}">' for i, a in enumerate(t["game_shot_alts"], 1))
     play = f'<a class="btn" href="{GAME_STORE}">{t["play"]}</a>' if GAME_STORE else f'<span class="btn off" aria-disabled="true">{t["soon"]}</span>'
